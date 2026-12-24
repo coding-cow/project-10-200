@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+<title>Project #10-200</title>
+<style>
+:root{--bg:#fbf6f3;--card:#fffdfc;--ink:#4a4458;--mute:#8d879b;--line:#eee3ea;--acc:#4a86b8;--accbg:#c3dcf3;--onacc:#4a4458;--warn:#c8693f;--warnbg:#fbd3bd;--bad:#c4506a;--chip:#f1ecf7}
+@media (prefers-color-scheme:dark){:root{--bg:#1f1d28;--card:#292636;--ink:#ece8f5;--mute:#a39fb5;--line:#3a3649;--acc:#9cc7ee;--accbg:#86b5e0;--onacc:#1f1d28;--warn:#f2a583;--warnbg:#e0a07f;--bad:#f08aa0;--chip:#34304a}}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(160deg,var(--bg),var(--chip)) fixed;color:var(--ink);font:15px/1.45 "Nunito",ui-rounded,"SF Pro Rounded","Hiragino Maru Gothic ProN",Quicksand,system-ui,sans-serif}
+main{max-width:1240px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:22px;margin:0 0 2px}h2{font-size:16px;margin:0 0 12px}
+.sub{color:var(--mute);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.k{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.v{font-size:22px;font-weight:650;margin-top:2px}
+.bar{height:10px;background:var(--chip);border-radius:6px;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:8px;flex-wrap:wrap}
+.two{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:800px){.two{grid-template-columns:3fr 2fr}}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:12px}
+input,select,button,textarea{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-width:0}
+button{background:var(--accbg);color:var(--onacc);border:0;cursor:pointer;font-weight:600}
+button[hidden]{display:none}
+button.ghost{background:transparent;color:var(--mute);border:1px solid var(--line);padding:6px 10px;font-weight:400}
+textarea{width:100%;min-height:80px;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--mute);font-weight:500;font-size:12px;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td.n,th.n{text-align:right}
+.pill{padding:2px 8px;border-radius:99px;font-size:12px;background:var(--chip)}
+.pill.paid{color:var(--acc)}.pill.partial{color:var(--warn)}.pill.unpaid{color:var(--bad)}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+li.done span{color:var(--mute);text-decoration:line-through}
+li span{flex:1}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc);padding:0}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.budget{display:flex;gap:8px;align-items:center}.budget input{width:120px}
+.note{font-size:12px;color:var(--mute);margin:6px 0 0}
+.areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.acard{padding:12px;background:var(--bg)}
+.ah{display:flex;align-items:center;gap:8px;margin-bottom:8px}.ah b{flex:1}
+.acard li{padding:6px 0;font-size:14px}
+.nav{display:flex;gap:8px;margin:0 0 16px;flex-wrap:wrap}
+.nav button{background:var(--card);color:var(--mute);border:1px solid var(--line);padding:8px 16px;border-radius:99px;font-weight:600}
+.nav button.on{background:var(--accbg);color:var(--onacc);border-color:transparent}
+.igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.icard{padding:0;overflow:hidden}
+.icard img{width:100%;height:160px;object-fit:cover;display:block}
+.ib{padding:12px}.ib b{display:block;margin-bottom:6px}
+a{color:var(--acc)}
+.ph-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ph-name{font-size:24px;font-weight:650;margin:8px 0}
+h1{font-size:27px;font-weight:800}
+h2{font-weight:800}
+.card{border-radius:22px;box-shadow:0 6px 18px rgba(130,110,170,.10)}
+input,select,textarea{border-radius:14px}
+button{border-radius:99px;padding:8px 16px;transition:transform .12s}
+button:hover{transform:translateY(-1px)}
+.bar{height:14px;border-radius:99px}
+.bar i{border-radius:99px}
+.acard{border-style:dashed;border-width:2px}
+.pill{padding:3px 10px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:1000px){.layout{grid-template-columns:minmax(0,1fr) 320px}}
+.board{align-self:start}
+@media(min-width:1000px){.board{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}}
+.board h3{font-size:12px;margin:14px 0 4px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;font-weight:800}
+.board ul{margin:0}
+.board li{padding:6px 0;font-size:14px}
+.meta{font-size:12px;color:var(--mute)}
+.fl{display:flex;flex-direction:column;gap:2px}
+td select{padding:4px 8px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal .dh{font-size:11px;color:var(--mute);text-align:center}
+.cal .d{min-height:78px;border:1px solid var(--line);border-radius:12px;padding:4px;cursor:pointer;background:var(--card);overflow:hidden}
+.cal .d.o{opacity:.45}.cal .d.t{border:2px solid var(--acc)}.cal .d.s{background:var(--chip)}
+.dn{font-size:12px;font-weight:700}
+.chip{display:block;font-size:11px;border-radius:8px;padding:1px 6px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--onacc)}
+.c-deliv{background:var(--accbg)}.c-wait{background:var(--warnbg)}.c-ev{background:var(--chip);color:var(--ink);border:1px solid var(--line)}
+@media(min-width:1000px){.layout.nosb{grid-template-columns:minmax(0,1fr)}}
+.subnav{margin-bottom:12px}
+th{font-size:15px;font-weight:700;color:var(--ink);background:var(--chip);padding:8px}
+th:first-child{border-radius:10px 0 0 10px}th:last-child{border-radius:0 10px 10px 0}
+td{padding:4px 8px;line-height:1.25}
+#nav{justify-content:center;gap:12px}
+#nav button{padding:10px 26px}
+.subnav{justify-content:flex-start;gap:20px;border-bottom:2px solid var(--line);border-radius:0}
+.subnav button{background:transparent;color:var(--mute);border:0;border-radius:0;padding:6px 2px;margin-bottom:-2px;border-bottom:3px solid transparent;font-weight:700}
+.subnav button.on{background:transparent;color:var(--ink);border-bottom-color:var(--accbg)}
+.qt{font-size:19px}
+.acard li[draggable]{cursor:grab}
+.cal{grid-template-columns:34px repeat(7,minmax(0,1fr))}
+.chip[draggable]{cursor:grab}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;z-index:50}
+#lb[hidden]{display:none}#lb img{max-width:92vw;max-height:92vh;border-radius:12px}
+h4.sd{margin:8px 0 2px;font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+tr.done{opacity:.55}
+#nav{gap:0;border-bottom:1px solid var(--line);margin-bottom:18px}
+#nav button{background:transparent;border:0;border-radius:0;color:var(--mute);font-weight:700;padding:12px 28px;border-bottom:3px solid transparent;margin-bottom:-1px;font-size:15px}
+#nav button.on{background:transparent;color:var(--ink);border-bottom-color:var(--acc)}
+#nav button:hover{transform:none;color:var(--ink)}
+.subnav{border-bottom:0;gap:8px}
+.subnav button{background:var(--chip);color:var(--mute);border:0;border-radius:99px;padding:4px 14px;font-size:13px;font-weight:600;margin:0}
+.subnav button.on{background:var(--accbg);color:var(--onacc);border:0}
+.areas{grid-template-columns:repeat(auto-fill,minmax(440px,1fr))}
+.pov{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.pov{grid-template-columns:1fr}.areas{grid-template-columns:1fr}}
+.tl{display:flex;overflow-x:auto;padding:6px 0}
+.st{flex:1;min-width:110px;text-align:center;position:relative;font-size:12px;color:var(--mute)}
+.st::before{content:"";position:absolute;top:8px;left:-50%;width:100%;height:3px;background:var(--line)}
+.st:first-child::before{display:none}
+.dot{display:block;width:16px;height:16px;border-radius:50%;background:var(--card);border:3px solid var(--line);margin:0 auto 6px;position:relative;z-index:1}
+.st.dn2::before,.st.cur::before{background:var(--accbg)}
+.st.dn2 .dot{background:var(--accbg);border-color:var(--accbg)}
+.st.cur .dot{border-color:var(--acc)}.st.cur{color:var(--ink);font-weight:700}
+.cal .d{overflow:visible}.chip{position:relative}
+.sw{display:inline-block;width:18px;height:18px;border-radius:50%;cursor:pointer;border:1px solid var(--line);margin-right:3px}
+.crow{display:flex;align-items:center;gap:10px;margin:6px 0}.cn{width:130px;flex:none}.cf{white-space:nowrap}
+.c-ph{background:var(--acc);color:var(--card)}
+.lg{display:inline-flex;align-items:center;gap:6px;margin-right:14px}
+.lg input{width:24px;height:24px;padding:0;border:0;background:none}
+.side .card h2{margin-bottom:8px}
+.wk{border:0;background:transparent;color:var(--mute);padding:0;font-size:11px;max-width:160px}
+.flash{background:var(--warnbg)!important}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#c3dcf3"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+<main>
+<div class="top">
+  <div><h1>🏠 Project #10-200</h1><p class="sub">Our little home makeover, step by step</p></div>
+  <div class="budget"><label class="k" for="budget">Total budget (S$)</label><input id="budget" type="number" min="0" step="100"></div>
+</div>
+
+<details class="card" style="margin-bottom:16px;padding:8px 14px"><summary style="cursor:pointer"><b>Shared file</b> <span id="sync" class="pill">Not connected</span></summary>
+  <div class="row">
+    <button id="b-new">Create shared file</button>
+    <button id="b-open" class="ghost">Open existing file</button>
+    <button id="b-rec" hidden>Reconnect</button>
+    <button id="b-rel" class="ghost" hidden>Reload now</button>
+  </div>
+  <p class="note" id="cmsg">Create the file inside a folder you and your partner both sync (Google Drive, OneDrive, Dropbox). The second person chooses Open existing file and picks the same file.</p>
+<hr style="border:0;border-top:1px solid var(--line);margin:10px 0">
+<div class="row"><b>Google Drive sync</b> <span class="meta">(hosted app only, works on iPhone)</span></div>
+<div class="row"><input id="dvcid" placeholder="Google client ID (ends .apps.googleusercontent.com)" style="flex:1;min-width:220px"><button id="dv-new">Sign in &amp; create file</button><button class="ghost" id="dv-find">Sign in &amp; find shared file</button></div>
+<p class="note">The first person creates the file, then shares it in Drive with the other person as Editor. The other person pastes the same client ID and uses “find shared file”.</p>
+</details>
+
+<nav class="nav" id="nav" aria-label="Pages"><button data-p="calendar">Home</button><button data-p="rooms">Rooms</button><button data-p="expenses">Expenses</button><button data-p="things">Furnishings</button><button data-p="backup">Data</button></nav>
+<div class="layout"><div class="mainc">
+
+
+<div class="page" id="p-calendar">
+<section class="card" style="margin-bottom:16px"><h2>Phases</h2><div id="hphase"></div></section>
+<section class="card">
+  <div class="row" style="margin-top:0"><button class="ghost" id="cprev" aria-label="Previous month">‹</button><h2 id="ctitle" style="margin:0;min-width:160px;text-align:center"></h2><button class="ghost" id="cnext" aria-label="Next month">›</button><button class="ghost" id="ctoday">Today</button><button class="ghost" id="cedit" style="margin-left:auto">Edit</button></div>
+  <div class="cal" id="cgrid"></div>
+  <div id="cday"></div>
+  <div class="legend"><span>■ Delivery</span><span>■ Waiting-on due date</span><span>■ Your events</span></div>
+</section>
+</div>
+
+<div class="page" id="p-rooms" hidden>
+<div class="nav subnav" data-g="rooms"><button data-s="areas">Tasks</button><button data-s="decisions">Decisions</button><button data-s="inspo">Inspo</button></div>
+<div class="page" id="p-areas" hidden>
+<section class="card" style="margin-bottom:16px"><h2>Timeline</h2><div id="tl"></div></section>
+<section class="card" style="margin-bottom:16px">
+  <h2>Current phase</h2>
+  <div id="phase"></div>
+  <div id="phed" hidden><p class="note">One phase per line, in order.</p><textarea id="phta"></textarea><div class="row"><button id="phsave">Save phases</button><button class="ghost" id="phcancel">Cancel</button></div></div>
+  <p class="note">Reminder: HDB limits noisy works to Mon–Sat, 9am–6pm (none on Sundays and public holidays). Check the latest rules on the HDB website before you start.</p>
+</section>
+<section class="card" style="margin-bottom:16px">
+  <h2>Areas of the house <span class="k" id="aprog"></span></h2>
+  <div class="areas" id="areas"></div>
+  <form id="af" style="grid-template-columns:1fr auto;margin:12px 0 0"><input name="n" placeholder="Add an area (e.g. Balcony)" required><button>Add area</button></form>
+</section>
+</div>
+
+<div class="page" id="p-decisions" hidden>
+<section class="card"><h2>Decisions made</h2><p class="note" style="margin:0 0 8px">“We decide” items you have ticked off move here. Record what you chose and link it to the vendor’s task.</p>
+<div class="scroll"><table><thead><tr><th>Area</th><th>Decision</th><th>What we chose</th><th>For work</th><th>Vendor task</th><th></th></tr></thead><tbody id="decrows"></tbody></table></div></section>
+</div>
+
+<div class="page" id="p-inspo" hidden>
+<section class="card" style="margin-bottom:16px">
+  <h2>Inspiration board</h2>
+  <form id="iform">
+    <input name="title" placeholder="Title (e.g. Japandi kitchen)" required>
+    <input name="url" placeholder="Image or page link">
+    <select name="area"></select>
+    <input name="note" placeholder="Note">
+    <button>Save</button>
+  </form>
+  <p class="note">Tip: right-click an image and choose Copy image address to show the picture. A normal page link shows as a link only.</p>
+</section>
+<div class="row"><label class="k" for="ifilter">Show</label><select id="ifilter"></select></div>
+<div class="igrid" id="igrid"></div>
+</div>
+
+</div>
+
+<div class="page" id="p-expenses" hidden>
+<div class="nav subnav" data-g="expenses"><button data-s="budget">Budget</button><button data-s="quotes">Quotes</button><button data-s="tobuy">To buy</button><button data-s="vouchers">Vouchers</button><button data-s="receipts">Receipts</button></div>
+<div class="page" id="p-budget" hidden>
+<div class="row" style="margin-top:0"><label class="meta"><input type="checkbox" id="hideA"> Hide appliances &amp; furnishings (show the works budget only)</label></div>
+<p class="meta" id="hidenote"></p>
+<div class="grid" id="stats"></div>
+<div class="card" style="margin-bottom:16px">
+  <div class="bar" id="bar"></div>
+  <div class="legend"><span>● Paid</span><span>● Committed, unpaid</span><span>● Remaining budget</span></div>
+</div>
+<section class="card" style="margin-bottom:16px"><div class="row" style="margin-top:0"><h2 style="margin:0">Breakdown by category</h2><label class="meta" style="margin-left:auto">Top bar: paid <input type="color" id="pc0"></label><label class="meta">unpaid <input type="color" id="pc1"></label></div><div id="catbars"></div></section>
+<section class="card">
+  <h2>Expenses &amp; quotes</h2>
+  <div class="row" id="catrow"></div>
+  <form id="catf" style="grid-template-columns:1fr auto;margin-bottom:12px"><input name="c" placeholder="New category (e.g. Aircon)" required><button>Add category</button></form>
+  <form id="f">
+    <input name="item" placeholder="Item (e.g. Kitchen cabinets)" required>
+    <select name="cat"></select>
+    <input name="vendor" placeholder="Vendor">
+    <input name="quote" type="number" min="0" step="any" placeholder="Quote S$" required>
+    <input name="paid" type="number" min="0" step="any" placeholder="Paid S$">
+    <input name="by" list="payers" placeholder="Paid by"><datalist id="payers"></datalist><select name="earea"></select><label class="meta"><input type="checkbox" name="furn"> Furnishing item</label>
+    <button id="exsave">Add</button><button type="button" class="ghost" id="excancel" hidden>Cancel</button>
+  </form>
+  <div class="row"><span class="k">Show</span><select id="exfilter"></select></div>
+  <div class="scroll"><table><thead><tr><th>#</th><th>Item</th><th>Category</th><th>Area</th><th>Vendor</th><th class="n">Quote</th><th class="n">Paid</th><th>Paid by</th><th>Status</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+  <h2 style="margin-top:20px">By category</h2>
+  <div class="scroll"><table><tbody id="cats"></tbody></table></div>
+</section>
+</div>
+
+<div class="page" id="p-quotes" hidden>
+<section class="card" style="margin-bottom:16px">
+  <h2>Compare quotes</h2>
+  <p class="note" style="margin:0 0 8px">Quotes here don’t count toward your budget until you pick one.</p>
+  <form id="qjf" style="grid-template-columns:2fr 1fr 1fr auto"><input name="job" placeholder="Job (e.g. Lighting plan)" required><select name="cat"></select><select name="area"></select><button>Add job</button></form>
+</section>
+<div class="row"><span class="k">Filter</span><select id="qfilter"></select><select id="qarea"></select></div>
+<div id="qjobs"></div>
+</div>
+
+<div class="page" id="p-tobuy" hidden>
+<section class="card" style="margin-bottom:16px"><h2>To buy</h2><form id="tbf" style="grid-template-columns:1fr auto"><input name="n" placeholder="Item to buy (e.g. Dining table)" required><button>Add item</button></form></section>
+<div class="areas" id="tbgrid"></div>
+</div>
+<div class="page" id="p-vouchers" hidden>
+<section class="card" style="margin-bottom:16px"><h2>Add a voucher</h2><form id="vof"><input name="name" placeholder="Voucher (e.g. $50 off IKEA)" required><input name="vendor" placeholder="Vendor"><input name="val" type="number" min="0" step="0.01" placeholder="Value S$"><input name="code" placeholder="Code"><div class="fl"><span class="k">Expires</span><input name="exp" type="date"></div><button>Add</button></form><p class="note">Expiry dates show on the Calendar.</p></section>
+<section class="card"><div class="scroll"><table><thead><tr><th>Voucher</th><th>Vendor</th><th class="n">Value</th><th>Code</th><th>Expires</th><th>Used</th><th></th></tr></thead><tbody id="vorows"></tbody></table></div></section>
+</div>
+<div class="page" id="p-receipts" hidden>
+<section class="card" style="margin-bottom:16px"><h2>Add a receipt</h2><form id="rcf"><input name="desc" placeholder="What was it for?" required><input name="vendor" placeholder="Vendor"><input name="amt" type="number" min="0" step="0.01" placeholder="Amount S$"><div class="fl"><span class="k">Date</span><input name="date" type="date"></div><select name="exp"></select><input name="file" type="file" accept="image/*"><button>Add</button></form><p class="note">Choose a photo, or drop one onto this box. Photos are shrunk before saving.</p></section>
+<div class="igrid" id="rcgrid"></div>
+</div>
+</div>
+
+<div class="page" id="p-things" hidden>
+<div class="nav subnav" data-g="things"><button data-s="appliances">Appliances</button><button data-s="deliveries">Deliveries</button><button data-s="vendors">Vendors</button></div>
+<div class="page" id="p-deliveries" hidden>
+<section class="card" style="margin-bottom:16px">
+  <h2>Add a delivery</h2>
+  <form id="dvf"><input name="item" placeholder="Item (e.g. Washing machine)" required><input name="vendor" placeholder="Vendor"><div class="fl"><span class="k">Delivery date</span><input name="date" type="date" required></div><select name="appl"></select><input name="note" placeholder="Notes (time slot, lift booking)"><button>Add</button></form>
+  <p class="note">Deliveries show on the Calendar. Marking one as Delivered updates its linked appliance, and so your budget.</p>
+</section>
+<section class="card"><h2>Deliveries</h2><div class="scroll"><table><thead><tr><th>Item</th><th>Date</th><th>Status</th><th>Notes</th><th></th></tr></thead><tbody id="dvrows"></tbody></table></div></section>
+</div>
+
+<div class="page" id="p-appliances" hidden>
+<section class="card" style="margin-bottom:16px">
+  <h2 id="aptitle">Add an appliance</h2>
+  <form id="apf">
+    <input name="item" placeholder="Item (e.g. Fridge)" required>
+    <input name="brand" placeholder="Brand">
+    <input name="model" placeholder="Model">
+    <select name="area"></select>
+    <input name="w" type="number" min="0" step="any" placeholder="Width (cm)">
+    <input name="d" type="number" min="0" step="any" placeholder="Depth (cm)">
+    <input name="h" type="number" min="0" step="any" placeholder="Height (cm)">
+    <input name="power" type="number" min="0" step="any" placeholder="Power (W)">
+    <input name="price" type="number" min="0" step="any" placeholder="Price S$">
+    <input name="vendor" placeholder="Vendor">
+    <select name="status"><option>Considering</option><option>Ordered</option><option>Delivered</option><option>Installed</option></select>
+    <div class="fl"><span class="k">Delivery date</span><input name="dd" type="date"></div>
+    <input name="warranty" type="number" min="0" step="any" placeholder="Warranty (years)">
+    <input name="link" placeholder="Product link">
+    <input name="note" placeholder="Notes (e.g. clearance needed, colour)">
+    <button id="apsave">Add</button><button type="button" class="ghost" id="apcancel" hidden>Cancel</button>
+  </form>
+</section>
+<section class="card">
+  <h2>Appliances <span class="k" id="apsum"></span></h2>
+  <div class="scroll"><table><thead><tr><th>Item</th><th>Area</th><th>W × D × H (cm)</th><th class="n">Power</th><th class="n">Price</th><th>Vendor</th><th>Status</th><th>Delivery</th><th>Warranty</th><th>Notes</th><th></th></tr></thead><tbody id="aprows"></tbody></table></div>
+</section>
+</div>
+
+<div class="page" id="p-vendors" hidden>
+<section class="card" style="margin-bottom:16px"><h2>Add a vendor reminder</h2><form id="vnf"><input name="name" placeholder="Vendor / contractor" required><input name="trade" placeholder="Trade (e.g. Tiler)"><input name="contact" placeholder="Contact"><div class="fl"><span class="k">Work starts</span><input name="start" type="date"></div><input name="notice" type="number" min="0" placeholder="Remind them how many days before?" value="14"><input name="note" placeholder="Message (e.g. come down to measure)"><button>Add</button></form><p class="note">The reminder date shows on the Calendar.</p></section>
+<section class="card"><div class="scroll"><table><thead><tr><th>Vendor</th><th>Trade</th><th>Contact</th><th>Starts</th><th>Remind on</th><th>Message</th><th>Told</th><th></th></tr></thead><tbody id="vnrows"></tbody></table></div></section>
+</div>
+</div>
+
+<div class="page" id="p-backup" hidden>
+<section class="card" style="margin-bottom:16px"><h2>Excel</h2><p class="sub" style="margin-bottom:8px">Export every section to one workbook, or import rows from a workbook whose sheets are named Expenses, Appliances, Deliveries, Events, To-dos or Waiting. Rows for Expenses and Appliances that match an existing item (same name) update it instead of adding a copy; other sections skip rows that already exist.</p><div class="row"><button id="xall">Export all to Excel</button><select id="xsec"></select><button class="ghost" id="xone">Export this section</button></div><div class="row"><label class="k" for="xfile">Import from Excel</label><input id="xfile" type="file" accept=".xlsx,.xls"><button class="ghost" id="xtpl">Download template</button></div>
+<p class="note">Sheets are matched to sections by name. If no sheet name matches, the first sheet goes into the section chosen in the dropdown above.</p><p class="note" id="xmsg"></p></section>
+<section class="card">
+  <h2>Backup &amp; import</h2>
+  <p class="sub" style="margin-bottom:8px">Moving data from the hosted version? Copy its export, paste it below and press Import from text.</p>
+  <div class="row"><button id="ex">Export</button><button id="dl" class="ghost">Download file</button><button id="cp" class="ghost">Copy</button><button id="im" class="ghost">Import from text</button><input id="fi" type="file" accept=".json,application/json" aria-label="Import backup file"></div>
+  <textarea id="bk" placeholder="Export shows your backup here. To restore, paste a backup here and press Import from text, or choose a backup file."></textarea>
+  <p class="note" id="msg"></p>
+</section>
+</div>
+</div>
+<aside class="board side"><section class="card">
+  <h2>Outstanding tasks <span class="k" id="bcount"></span></h2>
+  <h3 style="margin-top:0">Our to-dos</h3>
+  <form id="bf" style="grid-template-columns:1fr 100px auto;margin-bottom:4px"><input name="t" placeholder="Add a to-do" required><select name="cat"></select><button>Add</button></form>
+  <div class="row"><span class="k">Show</span><select id="bfilt"></select></div>
+  <div id="bboard"></div>
+</section>
+<section class="card" style="margin-top:16px">
+  <h2>Waiting on others <span class="k" id="wcount"></span></h2>
+  <p class="note" style="margin:0 0 6px">Tick it when you’ve received it.</p>
+  <form id="wf" style="grid-template-columns:1fr;gap:6px;margin-bottom:4px"><input name="who" placeholder="Who (e.g. Electrician)" required><input name="t" placeholder="What (e.g. Quote)" required><input name="chase" list="chasers" placeholder="Who’s chasing? (optional)"><datalist id="chasers"></datalist><label class="k" for="wdue">Expected by (optional)</label><input id="wdue" name="due" type="date"><button>Add</button></form>
+  <div id="wboard"></div>
+</section></aside>
+</div>
+</main>
+<div id="lb" hidden onclick="this.hidden=true"><img alt=""></div>
+<script>
+const CATS=["Hacking & demolition","Carpentry","Electrical","Plumbing","Tiling & flooring","Painting","Furniture","Appliances","Permits & fees","Others"];
+const TASKS=["Collect and compare quotes","Choose an HDB-registered renovation contractor","Submit renovation permit / notification","Hacking & demolition","Plumbing & electrical works","Tiling & flooring","Carpentry installation","Painting","Deep clean","Appliances & furniture delivery","Defects check & handover"];
+const KEY="hdb-reno-shared-v1";
+const AREAS={"Living & dining":["Remove old finishes","Flooring","Electrical points & lighting","TV feature wall / console","Painting","Curtains & furnishing"],
+"Kitchen":["Hacking & waterproofing","Wall & floor tiles","Cabinets & countertop","Plumbing & sink","Electrical points & hood","Appliances"],
+"Master bedroom":["Flooring","Wardrobe","Electrical points & aircon","Painting","Bed & furnishing"],
+"Cozy Nook":["Flooring","Wardrobe / study table","Electrical points & aircon","Painting"],
+"Common bathroom":["Hacking & waterproofing","Wall & floor tiles","Fixtures & vanity","Shower screen","Plumbing check"],
+"Master bathroom":["Hacking & waterproofing","Wall & floor tiles","Fixtures & vanity","Shower screen","Plumbing check"],
+"Service yard":["Washing machine point","Tiling","Laundry rack"]};
+const mkAreas=()=>Object.entries(AREAS).map(([n,ts],i)=>({id:i+1,name:n,tasks:ts.map((t,j)=>({id:(i+1)*100+j,t,d:false}))}));
+let S={budget:70000,exp:[],tasks:TASKS.map((t,i)=>({id:i,t,d:false}))};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+if(!Array.isArray(S.areas))S.areas=mkAreas();
+if(!Array.isArray(S.inspo))S.inspo=[];
+const PH=["Hacking & demolition","Electrical & plumbing works","Tiling & flooring","Carpentry installation","Painting","Cleaning & deliveries","Defects check & handover"];
+if(!S.phases||!Array.isArray(S.phases.items))S.phases={items:PH.slice(),cur:1};
+if(!Array.isArray(S.todos))S.todos=[];
+if(!Array.isArray(S.waiting))S.waiting=[];
+if(!Array.isArray(S.appl))S.appl=[];
+if(!Array.isArray(S.quotes))S.quotes=[];
+if(!Array.isArray(S.cats))S.cats=CATS.slice();
+if(!Array.isArray(S.deliv))S.deliv=[];
+if(!Array.isArray(S.events))S.events=[];
+if(!Array.isArray(S.cbud))S.cbud=[];
+["vouchers","vendors","receipts","tobuy"].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});
+if(!Array.isArray(S.pal))S.pal=["#c3dcf3","#fbd3bd"];
+if(!Array.isArray(S.ccol))S.ccol=[];
+const EXTRA=["cats","deliv","events","cbud","vouchers","vendors","receipts","tobuy","pal","ccol"];
+let uidc=0;const uid=()=>Date.now()*1000+(uidc++%1000);
+let push=()=>{};
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{store();push()};
+const $=id=>document.getElementById(id);
+const fmt=n=>"S$"+(+n||0).toLocaleString("en-SG",{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+$("f").cat.innerHTML=CATS.map(c=>`<option>${esc(c)}</option>`).join("");
+$("budget").value=S.budget;
+$("budget").oninput=e=>{S.budget=+e.target.value||0;save();render()};
+$("f").onsubmit=e=>{e.preventDefault();const f=e.target;
+  const o={item:f.item.value.trim(),cat:f.cat.value,vendor:f.vendor.value.trim(),quote:+f.quote.value||0,paid:+f.paid.value||0,by:f.by.value.trim(),area:f.earea.value,furn:f.furn.checked};let ne;if(exEd){ne=S.exp.find(y=>y.id===exEd);if(ne)Object.assign(ne,o);exEd=null;$("exsave").textContent="Add";$("excancel").hidden=true}else{ne=Object.assign({id:uid()},o);S.exp.push(ne)}if(ne)budgetToAppl(ne);
+  f.reset();save();render()};
+function render(){if(linkAll())save();const EX=$("hideA").checked?S.exp.filter(x=>!AC(x)):S.exp;$("hidenote").textContent=$("hideA").checked?"Showing the works budget only. Appliances & furnishings ("+fmt(S.exp.filter(AC).reduce((t,x)=>t+x.quote,0))+") are not counted here.":"";catsUI();areasUI();inspoUI();phaseUI();boardUI();waitUI();applUI();payersUI();qUI();delUI();calUI();tbUI();voUI();rcUI();vnUI();hphaseUI();tlUI();decUI();
+  const q=EX.reduce((a,x)=>a+x.quote,0),p=EX.reduce((a,x)=>a+Math.min(x.paid,x.quote||x.paid),0);
+  const left=S.budget-q,out=q-p,over=left<0;
+  $("stats").innerHTML=[["Budget",fmt(S.budget)],["Committed",fmt(q)],["Paid so far",fmt(p)],["Still to pay",fmt(out)],[over?"Over budget":"Budget left",`<span style="color:${over?"var(--bad)":"var(--acc)"}">${fmt(Math.abs(left))}</span>`]]
+   .map(([k,v])=>`<div class="card"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
+  const base=Math.max(S.budget,q,1);
+  $("bar").innerHTML=`<i style="width:${p/base*100}%;background:${S.pal[0]}"></i><i style="width:${out/base*100}%;background:${S.pal[1]}"></i>`;
+  $("rows").innerHTML=EX.length?EX.filter(x=>!$("exfilter").value||x.cat===$("exfilter").value).map(x=>{
+    const st=x.paid>=x.quote&&x.quote>0?"paid":x.paid>0?"partial":"unpaid";
+    return `<tr><td class="meta">${x.no||""}</td><td>${esc(x.item)}</td><td>${esc(x.cat)}</td><td>${esc(x.area||"")||"–"}</td><td>${esc(x.vendor)||"–"}</td><td class="n">${fmt(x.quote)}</td><td class="n">${fmt(x.paid)}</td><td><input list="payers" value="${esc(x.by||"")}" placeholder="–" onchange="setBy(${x.id},this.value)" style="width:90px;padding:4px 8px" aria-label="Paid by"></td><td><span class="pill ${st}">${st}</span></td><td><button class="ghost" onclick="exEdit(${x.id})" aria-label="Edit">✎</button> <button class="ghost" onclick="delE(${x.id})" aria-label="Delete">✕</button></td></tr>`}).join("")
+    :`<tr><td colspan="10" style="color:var(--mute)">No expenses yet. Add your first quote above.</td></tr>`;
+  const by={};EX.forEach(x=>by[x.cat]=(by[x.cat]||0)+x.quote);
+  const bud=c=>{const b=S.cbud.find(x=>x.c===c);return b?+b.b||0:0};
+  const cl=[...new Set([...S.cats,...Object.keys(by)])];
+  const DEF=["#8ec5e8","#f4a98b","#b8e0c8","#d6b8f0","#f7d98b","#f2a6c0","#9fd3d0","#c9c2f2"];
+  const ccol=c=>{const f=S.ccol.find(x=>x.c===c);return f?f.col:DEF[Math.max(0,S.cats.indexOf(c))%DEF.length]};
+  const cs=cl.filter(c=>by[c]),pdOf=c=>EX.filter(x=>x.cat===c).reduce((t,x)=>t+Math.min(x.paid,x.quote||x.paid),0);
+  $("catbars").innerHTML=cs.length?`<div class="bar">${cs.map(c=>{const v=by[c],pd=pdOf(c);return `<span title="${esc(c)}" style="width:${v/Math.max(S.budget,q,1)*100}%;display:flex;height:100%"><i style="width:${pd/v*100}%;background:${ccol(c)}"></i><i style="width:${(v-pd)/v*100}%;background:${ccol(c)};opacity:.4"></i></span>`}).join("")}</div><div class="row">${cl.filter(c=>by[c]||bud(c)).map(c=>{const v=by[c]||0,pd=pdOf(c),b=bud(c);return `<label class="meta lg"><input type="color" value="${ccol(c)}" onchange="setCC(${JSON.stringify(c).replace(/"/g,"&quot;")},this.value)" aria-label="Colour for ${esc(c)}"> <b>${esc(c)}</b> paid ${fmt(pd)} · unpaid ${fmt(v-pd)}${b?" · left "+fmt(b-v):""}</label>`}).join("")}</div><p class="meta">The full bar is your total budget (${fmt(S.budget)}); the empty part is not yet allocated (${fmt(Math.max(S.budget-q,0))}). Solid = paid, faded = still to pay. Click a colour square to change a category’s colour.</p>`:`<p class="note">Add expenses to see the breakdown.</p>`;
+  $("cats").innerHTML=`<tr><th>Category</th><th class="n">Committed</th><th class="n">Budget</th><th class="n">Left</th><th class="n">%</th></tr>`+cl.map(c=>{const v=by[c]||0,b=bud(c),l=b-v;return `<tr><td>${esc(c)}</td><td class="n">${fmt(v)}</td><td class="n"><input type="number" min="0" step="0.01" value="${b||""}" placeholder="–" onchange="setCB(${JSON.stringify(c).replace(/"/g,"&quot;")},this.value)" style="width:110px;padding:4px 8px" aria-label="Budget for ${esc(c)}"></td><td class="n" style="color:${b&&l<0?"var(--bad)":"inherit"}">${b?fmt(l):"–"}</td><td class="n" style="color:var(--mute)">${q?Math.round(v/q*100):0}%</td></tr>`}).join("");
+}
+window.delE=id=>{const de=S.exp.find(x=>x.id===id);if(de&&de.appId)S.appl=S.appl.filter(a=>a.id!==de.appId);S.exp=S.exp.filter(x=>x.id!==id);save();render()};
+window.delT=id=>{S.tasks=S.tasks.filter(x=>x.id!==id);save();render()};
+window.tog=id=>{const t=S.tasks.find(x=>x.id===id);if(t)t.d=!t.d;save();render()};
+
+/* Cute icons */
+const ico=n=>{n=String(n).toLowerCase();const m=[["hack","🔨"],["demol","🔨"]];const f=m.find(x=>n.includes(x[0]));return f?f[1]+" ":""};
+
+/* Areas */
+function areasUI(){migrate();
+  $("areas").innerHTML=S.areas.map(a=>{
+    const d=a.tasks.filter(t=>t.d).length,n=a.tasks.length,pc=n?Math.round(d/n*100):0;
+    return `<div class="card acard"><div class="ah"><b>${ico(a.name)}${esc(a.name)}</b><span class="k">${d}/${n}${n&&d===n?" ✓":""}</span><button class="ghost" onclick="renA(${a.id})" aria-label="Rename area">✎</button><button class="ghost" onclick="delA(${a.id})" aria-label="Delete area">✕</button></div><div class="bar"><i style="width:${pc}%;background:var(--accbg)"></i></div><div class="pov">${["vendor","us"].map(sd=>`<div ondragover="event.preventDefault()" ondrop="atSide(event,${a.id},'${sd}')"><h4 class="sd">${sd==="vendor"?"Vendor to do":"We decide"}</h4><ul>${a.tasks.filter(t=>(t.side||"vendor")===sd).map(t=>`<li id="at-${t.id}" draggable="true" ondragstart="atDrag(event,${a.id},${t.id})" ondragover="event.preventDefault()" ondrop="atDrop(event,${a.id},${t.id})" class="${t.d?"done":""}"><input type="checkbox" ${t.d?"checked":""} onchange="togA(${a.id},${t.id})"><span>${esc(t.t)}${(t.side||"vendor")==="us"?`<br><select class="wk" onchange="setWk(${a.id},${t.id},this.value)" title="Which work needs this decision?">${WK(t.work)}</select>`:""}</span><button class="ghost" onclick="swA(${a.id},${t.id})" aria-label="Move to the other list" title="Move to the other list">⇄</button><button class="ghost" onclick="delAT(${a.id},${t.id})" aria-label="Delete task">✕</button></li>`).join("")}</ul></div>`).join("")}</div><form onsubmit="return addAT(event,${a.id})" style="grid-template-columns:1fr 78px auto;margin:8px 0 0"><input name="t" placeholder="Add a task" required><select name="side"><option value="vendor">Vendor</option><option value="us">Us</option></select><button>Add</button></form></div>`}).join("")||`<p class="note">No areas yet. Add one below.</p>`;
+  const all=S.areas.reduce((s,a)=>s+a.tasks.length,0),dn=S.areas.reduce((s,a)=>s+a.tasks.filter(t=>t.d).length,0);
+  $("aprog").textContent=all?`${dn}/${all} tasks done`:"";
+}
+const aFind=id=>S.areas.find(a=>a.id===id);
+window.togA=(a,t)=>{const x=aFind(a),y=x&&x.tasks.find(z=>z.id===t);if(y)y.d=!y.d;save();render()};
+window.delAT=(a,t)=>{const x=aFind(a);if(x)x.tasks=x.tasks.filter(z=>z.id!==t);save();render()};
+window.addAT=(e,a)=>{e.preventDefault();const v=e.target.t.value.trim(),x=aFind(a);if(x&&v){x.tasks.push({id:Date.now(),t:v,d:false,side:e.target.side.value});save();render()}return false};
+window.delA=a=>{const x=aFind(a);if(x&&confirm("Delete "+x.name+" and its tasks?")){S.areas=S.areas.filter(z=>z.id!==a);save();render()}};
+$("af").onsubmit=e=>{e.preventDefault();const v=e.target.n.value.trim();if(v){S.areas.push({id:Date.now(),name:v,tasks:[]});e.target.reset();save();render()}};
+
+window.renA=id=>{const a=aFind(id);if(!a)return;const v=(prompt("Rename area:",a.name)||"").trim();if(!v||v===a.name)return;S.inspo.forEach(i=>{if(i.area===a.name)i.area=v});S.appl.forEach(i=>{if(i.area===a.name)i.area=v});a.name=v;save();render()};
+function migrate(){try{if(localStorage.getItem("hdb-mig-bed2"))return;let ch=false;S.areas.forEach(a=>{if(a.name==="Bedroom 2"){a.name="Cozy Nook";S.inspo.forEach(i=>{if(i.area==="Bedroom 2")i.area="Cozy Nook"});ch=true}});if(ch){save();localStorage.setItem("hdb-mig-bed2","1")}}catch(e){}}
+
+let atD=null;
+window.atDrag=(e,a,t)=>{atD={a,t};e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain","task")};
+window.atDrop=(e,a,t)=>{e.preventDefault();e.stopPropagation();if(!atD||atD.a!==a||atD.t===t)return;const x=aFind(a),i=x.tasks.findIndex(y=>y.id===atD.t),[m]=x.tasks.splice(i,1),j=x.tasks.findIndex(y=>y.id===t);m.side=x.tasks[j].side||"vendor";x.tasks.splice(j,0,m);atD=null;save();render()};
+
+/* Phases */
+function phaseUI(){
+  const P=S.phases,n=P.items.length,c=Math.min(Math.max(P.cur,0),n),done=c>=n;
+  $("phase").innerHTML=`<div class="ph-top"><span class="pill">${done?"Complete":`Phase ${c+1} of ${n}`}</span><button class="ghost" onclick="phEdit()">Edit phases</button></div><div class="ph-name">${done?"All phases complete":ico(P.items[c])+esc(P.items[c])}</div><div class="bar" style="margin:10px 0"><i style="width:${n?c/n*100:0}%;background:var(--accbg)"></i></div>${c?`<div class="row">${P.items.slice(0,c).map((t,i)=>`<span class="pill paid">${ico(t)}${esc(t)} ✓</span>`).join("")}</div>`:""}<div class="row">${c?`<button class="ghost" onclick="phGo(-1)">← Previous phase</button>`:""}${done?"":`<button onclick="phGo(1)">${c===n-1?"Finish renovation":"Start next phase →"}</button>`}</div>`;
+}
+window.phGo=d=>{const P=S.phases;if(d>0&&!confirm(P.cur>=P.items.length-1?"Mark the renovation as finished?":"Mark this phase done and start the next one?"))return;P.cur=Math.min(Math.max(P.cur+d,0),P.items.length);save();render()};
+window.phEdit=()=>{$("phta").value=S.phases.items.join("\n");$("phed").hidden=false};
+$("phcancel").onclick=()=>{$("phed").hidden=true};
+$("phsave").onclick=()=>{const it=$("phta").value.split("\n").map(x=>x.trim()).filter(Boolean);if(it.length){S.phases.items=it;S.phases.cur=Math.min(S.phases.cur,it.length);save();render()}$("phed").hidden=true};
+
+/* Taskboard */
+const ex=new Set();
+function boardUI(){
+  const fill=(el,first)=>{const v=el.value;el.innerHTML=`<option value="">${first}</option>`+S.cats.map(c=>`<option>${esc(c)}</option>`).join("");if([...el.options].some(o=>o.value===v))el.value=v};
+  fill($("bf").cat,"Category");fill($("bfilt"),"All categories");
+  const fv=$("bfilt").value,T=S.todos.filter(x=>!fv||x.cat===fv),open=T.filter(x=>!x.d),done=T.filter(x=>x.d);
+  const dec=S.areas.map(a=>({a,ts:a.tasks.filter(t=>t.side==="us"&&!t.d)})).filter(x=>x.ts.length);
+  const n=S.todos.filter(x=>!x.d).length+dec.reduce((c,x)=>c+x.ts.length,0)+S.tobuy.length;
+  $("bcount").textContent=n?`${n} to do`:"";
+  const li=t=>`<li draggable="true" ondragstart="tdDrag(event,${t.id})" class="${t.d?"done":""}"><input type="checkbox" ${t.d?"checked":""} onchange="togT(${t.id})"><span onclick="tgS(${t.id})" style="cursor:pointer">${ex.has(t.id)?"▾":"▸"} ${esc(t.t)}${t.cat?` <span class="pill">${esc(t.cat)}</span>`:""}${(t.subs||[]).length?` <span class="meta">${t.subs.filter(y=>y.d).length}/${t.subs.length}</span>`:""}</span><button class="ghost" onclick="delTd(${t.id})" aria-label="Delete">✕</button></li>`;
+  const dl=x=>`<h3>To decide · ${esc(x.a.name)}</h3><ul>${x.ts.map(t=>`<li><input type="checkbox" onchange="togA(${x.a.id},${t.id})"><span>${esc(t.t)}${t.work?` <span class="pill">${esc(t.work)}</span>`:""}</span></li>`).join("")}</ul>`;
+  $("bboard").innerHTML=`<ul>${open.map(t=>li(t)+(ex.has(t.id)?subs(t):"")).join("")||`<li><span style="color:var(--mute)">${S.todos.length?"All caught up!":"Nothing here yet. Add a to-do above."}</span></li>`}${done.map(li).join("")}</ul>${done.length?`<div class="row"><button class="ghost" onclick="clrT()">Clear done</button></div>`:""}`+dec.map(dl).join("")+(S.tobuy.length?`<h3>To buy</h3><ul>${S.tobuy.map(it=>`<li><span onclick="go('expenses');sub('tobuy')" style="cursor:pointer">${esc(it.name)} <span class="meta">${it.opts.length} option${it.opts.length===1?"":"s"}</span></span></li>`).join("")}</ul>`:"");
+}
+window.tgS=id=>{if(ex.has(id))ex.delete(id);else ex.add(id);boardUI()};
+$("bfilt").onchange=render;
+$("bf").onsubmit=e=>{e.preventDefault();const v=e.target.t.value.trim();if(v){S.todos.push({id:Date.now(),t:v,d:false,cat:e.target.cat.value});e.target.reset();save();render()}};
+window.togT=id=>{const t=S.todos.find(x=>x.id===id);if(t)t.d=!t.d;save();render()};
+window.delTd=id=>{S.todos=S.todos.filter(x=>x.id!==id);save();render()};
+window.clrT=()=>{S.todos=S.todos.filter(x=>!x.d);save();render()};
+
+/* Waiting on others */
+function waitUI(){
+  const today=new Date().toLocaleDateString("en-CA");
+  const key=x=>x.due2||x.due||"9999-99-99";
+  const open=S.waiting.filter(x=>!x.d).sort((a,b)=>key(a)<key(b)?-1:key(a)>key(b)?1:a.since-b.since),done=S.waiting.filter(x=>x.d);
+  $("wcount").textContent=open.length?`${open.length} pending`:"";
+  $("chasers").innerHTML=[...new Set(S.waiting.map(x=>x.chase).filter(Boolean))].map(c=>`<option value="${esc(c)}">`).join("");
+  const age=x=>{const d=Math.floor((Date.now()-x.since)/864e5);return d<1?"today":d===1?"1 day":d+" days"};
+  const fd=v=>new Date(v+"T00:00").toLocaleDateString("en-SG",{day:"numeric",month:"short"});
+  const li=x=>{
+    const ed=x.due2||x.due,od=!x.d&&ed&&ed<today;
+    const meta=x.d?"":`<br><span class="meta">waiting ${age(x)}${x.chase?` · chasing: ${esc(x.chase)}`:""}${x.due?` · <span style="color:${od?"var(--bad)":"inherit"}">${od?"overdue, was due ":"due "}${fd(ed)}</span>${x.due2?` <span class="meta">(first promised ${fd(x.due)})</span>`:""}`:""}${od?` <input type="date" onchange="wRev(${x.id},this.value)" title="New date from vendor" style="padding:2px 6px;width:130px">`:""}</span>`;
+    return `<li class="${x.d?"done":""}"><input type="checkbox" ${x.d?"checked":""} onchange="togW(${x.id})" aria-label="Received"><span><b>${esc(x.who)}</b>: ${esc(x.t)}${meta}</span><button class="ghost" onclick="delW(${x.id})" aria-label="Delete">✕</button></li>`;
+  };
+  $("wboard").innerHTML=`<ul>${open.map(li).join("")||`<li><span style="color:var(--mute)">${S.waiting.length?"Nothing pending.":"Nothing pending. Add who you’re waiting on above."}</span></li>`}${done.map(li).join("")}</ul>${done.length?`<div class="row"><button class="ghost" onclick="clrW()">Clear received</button></div>`:""}`;
+}
+$("wf").onsubmit=e=>{e.preventDefault();const f=e.target;S.waiting.push({id:Date.now(),who:f.who.value.trim(),t:f.t.value.trim(),chase:f.chase.value.trim(),due:f.due.value,since:Date.now(),d:false});f.reset();save();render()};
+window.togW=id=>{const x=S.waiting.find(y=>y.id===id);if(x)x.d=!x.d;save();render()};
+window.delW=id=>{S.waiting=S.waiting.filter(y=>y.id!==id);save();render()};
+window.clrW=()=>{S.waiting=S.waiting.filter(y=>!y.d);save();render()};
+
+/* Appliances */
+let apEd=null;
+const e_=v=>esc(v==null?"":v);
+function applUI(){
+  const sel=$("apf").area,sv=sel.value;
+  sel.innerHTML='<option value="">Area (optional)</option>'+S.areas.map(a=>`<option>${esc(a.name)}</option>`).join("");sel.value=sv;
+  const tot=S.appl.reduce((c,x)=>c+(+x.price||0),0);
+  $("apsum").textContent=S.appl.length?`${S.appl.length} items · ${fmt(tot)}`:"";
+  const fd=v=>v?new Date(v+"T00:00").toLocaleDateString("en-SG",{day:"numeric",month:"short",year:"numeric"}):"–";
+  $("aprows").innerHTML=S.appl.length?S.appl.map(x=>{
+    const dim=(x.w||x.d||x.h)?[x.w,x.d,x.h].map(v=>v||"–").join(" × "):"–";
+    const ss=["Considering","Ordered","Delivered","Installed"].map(o=>`<option${o===x.status?" selected":""}>${o}</option>`).join("");
+    const bm=((x.brand||"")+" "+(x.model||"")).trim();
+    return `<tr><td><b>${e_(x.name)}</b>${bm?`<br><span class="meta">${e_(bm)}</span>`:""}${x.link?` <a href="${e_(x.link)}" target="_blank" rel="noopener">link</a>`:""}</td><td>${e_(x.area)||"–"}</td><td>${e_(dim)}</td><td class="n">${x.power?e_(x.power)+" W":"–"}</td><td class="n">${x.price?fmt(+x.price):"–"}</td><td>${e_(x.vendor)||"–"}</td><td><select onchange="apSt(${x.id},this.value)">${ss}</select></td><td>${fd(x.dd)}</td><td>${x.warranty?e_(x.warranty)+" yr":"–"}</td><td style="white-space:normal;min-width:140px">${e_(x.note)}</td><td><button class="ghost" onclick="apEdit(${x.id})" aria-label="Edit">✎</button> <button class="ghost" onclick="apDel(${x.id})" aria-label="Delete">✕</button></td></tr>`}).join("")
+    :`<tr><td colspan="11" style="color:var(--mute)">No appliances yet. Add your first one above.</td></tr>`;
+}
+function apReset(){apEd=null;$("apf").reset();$("aptitle").textContent="Add an appliance";$("apsave").textContent="Add";$("apcancel").hidden=true}
+$("apf").onsubmit=e=>{e.preventDefault();const f=e.target;let u=f.link.value.trim();if(u&&!/^https?:\/\//i.test(u))u="https://"+u;
+  const o={name:f.item.value.trim(),brand:f.brand.value.trim(),model:f.model.value.trim(),area:f.area.value,w:f.w.value,d:f.d.value,h:f.h.value,power:f.power.value,price:f.price.value,vendor:f.vendor.value.trim(),status:f.status.value,dd:f.dd.value,warranty:f.warranty.value,link:u,note:f.note.value.trim()};
+  let ax;if(apEd){ax=S.appl.find(y=>y.id===apEd);if(ax)Object.assign(ax,o)}else{ax=Object.assign({id:uid()},o);S.appl.push(ax)}if(ax)applToBudget(ax);
+  apReset();save();render()};
+$("apcancel").onclick=apReset;
+window.apEdit=id=>{const x=S.appl.find(y=>y.id===id);if(!x)return;const f=$("apf");f.item.value=x.name||"";["brand","model","area","w","d","h","power","price","vendor","dd","warranty","note"].forEach(k=>f[k].value=x[k]||"");f.link.value=x.link||"";f.status.value=x.status||"Considering";apEd=id;$("aptitle").textContent="Edit appliance";$("apsave").textContent="Save changes";$("apcancel").hidden=false;f.scrollIntoView({behavior:"smooth",block:"center"})};
+window.apDel=id=>{if(confirm("Delete this appliance?")){S.appl=S.appl.filter(y=>y.id!==id);save();render()}};
+window.apSt=(id,v)=>{const x=S.appl.find(y=>y.id===id);if(x){x.status=v;applToBudget(x);save();render()}};
+
+/* Paid by */
+function payersUI(){$("payers").innerHTML=[...new Set(S.exp.map(x=>x.by).filter(Boolean))].map(c=>`<option value="${esc(c)}">`).join("")}
+window.setBy=(id,v)=>{const x=S.exp.find(y=>y.id===id);if(x){x.by=v.trim();save();render()}};
+
+/* Quotes */
+function qUI(){
+  const sel=$("qjf").cat,sv=sel.value;
+  sel.innerHTML=S.cats.map(c=>`<option>${esc(c)}</option>`).join("");sel.value=sv||"Others";
+  const today=new Date().toLocaleDateString("en-CA");
+  const committed=S.exp.reduce((c,x)=>c+x.quote,0);
+  const fd=v=>new Date(v+"T00:00").toLocaleDateString("en-SG",{day:"numeric",month:"short"});
+  $("qjobs").innerHTML=S.quotes.filter(j=>(!$("qfilter").value||j.cat===$("qfilter").value)&&(!$("qarea").value||(j.area||"General")===$("qarea").value)).map(job=>{
+    const pe=job.pick?S.exp.find(e=>e.id===job.expId):null,pickId=pe?job.pick:null;
+    const base=committed-(pe?pe.quote:0);
+    const amts=job.qs.map(x=>+x.amt).filter(v=>v>0),lo=amts.length?Math.min(...amts):0,hi=amts.length?Math.max(...amts):0;
+    const rows=job.qs.map(x=>{
+      const a=+x.amt||0,isPick=pickId===x.id,dim=pickId&&!isPick;
+      const vs=!a?"":a===lo?`<span class="pill paid">Lowest</span>`:`+${fmt(a-lo)} (+${Math.round((a-lo)/lo*100)}%)`;
+      const left=S.budget-base-a;
+      const prev=a?`<span style="color:${left<0?"var(--bad)":"inherit"}">${left<0?"over by "+fmt(-left):fmt(left)}</span>`:"–";
+      const ex=!isPick&&a&&x.until&&x.until<today;
+      const valid=x.until?`<span style="color:${ex?"var(--bad)":"inherit"}">${ex?"expired ":""}${fd(x.until)}</span>`:"–";
+      const act=isPick?`<span class="pill paid">Picked ✓</span> <button class="ghost" onclick="qUnpick(${job.id})">Undo</button>`:a?`<button onclick="qPick(${job.id},${x.id})">${pickId?"Pick instead":"Pick this quote"}</button>`:`<span class="meta">Pending</span>`;
+      return `<tr style="${dim?"opacity:.55;":""}${a&&a===lo&&!dim?"background:var(--chip)":""}"><td><b>${esc(x.vendor)}</b></td><td>${x.link?`<a href="${esc(x.link)}" target="_blank" rel="noopener">View</a>`:"–"}</td><td class="n"><input type="number" min="0" step="any" value="${esc(x.amt||"")}" placeholder="pending" onchange="qAmt(${job.id},${x.id},this.value)" style="width:100px;padding:4px 8px" aria-label="Quote amount"></td><td>${vs||"–"}</td><td><input value="${esc(x.works||"")}" placeholder="–" onchange="qSet(${job.id},${x.id},'works',this.value)" style="width:130px;padding:4px 8px" aria-label="Works quoted"></td><td style="white-space:normal;min-width:130px">${esc(x.inc||"")}</td><td><input value="${esc(x.note||"")}" placeholder="add a note" onchange="qSet(${job.id},${x.id},'note',this.value)" style="width:190px;padding:4px 8px" aria-label="Notes"></td><td>${valid}</td><td class="n">${prev}</td><td>${act}</td><td><button class="ghost" onclick="qDel(${job.id},${x.id})" aria-label="Delete quote">✕</button></td></tr>`}).join("")||`<tr><td colspan="11" style="color:var(--mute)">No quotes yet. Add the first one below.</td></tr>`;
+    return `<section class="card" style="margin-bottom:16px">${qHead(job,amts,lo,hi)}<div class="scroll"><table><thead><tr><th>Vendor</th><th>Link</th><th class="n">Quote</th><th>vs lowest</th><th>Works quoted</th><th>Included / excluded</th><th>Notes</th><th>Valid until</th><th class="n">Budget left if picked</th><th></th><th></th></tr></thead><tbody>${rows}</tbody></table></div><form onsubmit="return qAdd(event,${job.id})" style="margin:12px 0 0"><input name="vendor" placeholder="Vendor" required><input name="link" placeholder="Vendor link"><input name="amt" type="number" min="0" step="any" placeholder="Quote S$ (blank if pending)"><input name="works" placeholder="Works quoted (e.g. cabinets, wardrobe)"><input name="inc" placeholder="Included / excluded"><input name="note" placeholder="Notes (e.g. +S$500 for woodgrain series)"><div class="fl"><span class="k">Valid until</span><input name="until" type="date"></div><button>Add quote</button></form></section>`}).join("")||`<p class="note">No jobs yet. Add one above, like Lighting plan or Carpentry.</p>`;
+}
+const qFind=j=>S.quotes.find(x=>x.id===j);
+function dropExp(job){const x=S.exp.find(e=>e.id===job.expId);if(x&&x.paid>0){alert("That expense already has payments recorded. Remove or adjust it on the Budget page first.");return false}S.exp=S.exp.filter(e=>e.id!==job.expId);job.pick=null;job.expId=null;return true}
+$("qjf").onsubmit=e=>{e.preventDefault();const f=e.target,v=f.job.value.trim();if(v){S.quotes.push({id:Date.now(),name:v,cat:f.cat.value,area:f.area.value,qs:[],pick:null,expId:null});f.job.value="";save();render()}};
+window.qAdd=(e,j)=>{e.preventDefault();const f=e.target,job=qFind(j);if(job){job.qs.push({id:Date.now(),vendor:f.vendor.value.trim(),amt:f.amt.value,inc:f.inc.value.trim(),works:f.works.value.trim(),note:f.note.value.trim(),until:f.until.value,link:(()=>{let u=f.link.value.trim();return u&&!/^https?:\/\//i.test(u)?"https://"+u:u})()});save();render()}return false};
+window.qAmt=(j,q,v)=>{const job=qFind(j),x=job&&job.qs.find(y=>y.id===q);if(!x)return;x.amt=v;const pe=job.pick===q?S.exp.find(e=>e.id===job.expId):null;if(pe)pe.quote=+v||0;save();render()};
+window.qSet=(j,q,k,v)=>{const job=qFind(j),x=job&&job.qs.find(y=>y.id===q);if(x){x[k]=v.trim();save();render()}};
+window.qDel=(j,q)=>{const job=qFind(j);if(!job)return;if(job.pick===q&&!dropExp(job))return;job.qs=job.qs.filter(y=>y.id!==q);save();render()};
+window.qJobDel=j=>{const job=qFind(j);if(!job)return;if(!confirm("Delete this job and all its quotes?"+(job.pick?" The expense already added to your budget will stay.":"")))return;S.quotes=S.quotes.filter(x=>x.id!==j);save();render()};
+window.qPick=(j,q)=>{const job=qFind(j),x=job&&job.qs.find(y=>y.id===q);if(!x||!(+x.amt>0))return;if(job.pick&&!dropExp(job))return;const id=Date.now();const ne={id,item:job.name,cat:job.cat||"Others",vendor:x.vendor,quote:+x.amt,paid:0,by:""};S.exp.push(ne);budgetToAppl(ne);job.pick=q;job.expId=id;save();render()};
+window.qUnpick=j=>{const job=qFind(j);if(job&&dropExp(job)){save();render()}};
+
+/* Categories, links, deliveries, calendar, Excel */
+window.setCB=(c,v)=>{let b=S.cbud.find(x=>x.c===c);if(!b){b={c,b:0};S.cbud.push(b)}b.b=v;save();render()};
+const AC=e=>e.furn||/appliance|furnitur|fixture/i.test(e.cat||"");
+function applToBudget(a){
+  const dl=a.status==="Delivered"||a.status==="Installed",x=S.exp.find(e=>e.id===a.expId);
+  if(x){x.item=a.name;x.vendor=a.vendor||"";x.quote=+a.price||0;x.area=a.area||"";if(!dl&&x.auto&&!x.paid){S.exp=S.exp.filter(e=>e!==x);a.expId=null}}
+  else if(dl&&+a.price>0){const id=uid();S.exp.push({id,area:a.area||"",item:a.name,cat:"Appliances",vendor:a.vendor||"",quote:+a.price,paid:0,by:"",appId:a.id,auto:true});a.expId=id}
+}
+function budgetToAppl(e){
+  if(!AC(e))return;
+  let a=S.appl.find(y=>y.id===e.appId);
+  if(a){a.name=e.item;a.vendor=e.vendor;a.price=e.quote;if(e.area)a.area=e.area;return}
+  a={id:uid(),name:e.item,brand:"",model:"",area:e.area||"",w:"",d:"",h:"",power:"",price:e.quote,vendor:e.vendor,status:"Ordered",dd:"",warranty:"",link:"",note:"",expId:e.id};
+  S.appl.push(a);e.appId=a.id;
+}
+function linkAll(){
+  let ch=false;
+  S.exp.forEach(e=>{if(!e.no){e.no=Math.max(0,...S.exp.map(y=>y.no||0))+1;ch=true}if(AC(e)&&!e.appId){budgetToAppl(e);ch=true}});
+  S.appl.forEach(a=>{if((a.status==="Delivered"||a.status==="Installed")&&+a.price>0&&!S.exp.some(e=>e.id===a.expId)){applToBudget(a);ch=true}});
+  return ch;
+}
+function catsUI(){
+  const fill=(el,all)=>{const v=el.value;el.innerHTML=(all?'<option value="">All categories</option>':"")+S.cats.map(c=>`<option>${esc(c)}</option>`).join("");if([...el.options].some(o=>o.value===v))el.value=v};
+  fill($("f").cat);{const afill=(el,h)=>{const v=el.value;el.innerHTML=h;if([...el.options].some(o=>o.value===v))el.value=v},an=S.areas.map(a=>`<option>${esc(a.name)}</option>`).join("");afill($("qjf").area,'<option value="">General</option>'+an);afill($("qarea"),'<option value="">All areas</option><option>General</option>'+an)}fill($("exfilter"),true);{const ea=$("f").earea,ev=ea.value;ea.innerHTML='<option value="">Area (optional)</option>'+S.areas.map(a=>`<option>${esc(a.name)}</option>`).join("");ea.value=ev}fill($("qjf").cat);fill($("qfilter"),true);
+  $("catrow").innerHTML=S.cats.map((c,i)=>`<span class="pill">${esc(c)} <button class="ghost" style="padding:0 6px;border:0" onclick="delCat(${i})" aria-label="Remove category">✕</button></span>`).join("");
+}
+$("catf").onsubmit=e=>{e.preventDefault();const v=e.target.c.value.trim();if(v&&!S.cats.some(c=>c.toLowerCase()===v.toLowerCase())){S.cats.push(v);save()}e.target.reset();render()};
+window.delCat=i=>{const c=S.cats[i];if(S.exp.some(x=>x.cat===c)&&!confirm("Some expenses use “"+c+"”. Remove it from the list anyway? They keep their label."))return;S.cats.splice(i,1);save();render()};
+$("qfilter").onchange=render;$("qarea").onchange=render;$("exfilter").onchange=render;
+let exEd=null;
+window.exEdit=id=>{const x=S.exp.find(y=>y.id===id);if(!x)return;const f=$("f");f.item.value=x.item;f.cat.value=x.cat;f.vendor.value=x.vendor||"";f.quote.value=x.quote;f.paid.value=x.paid||"";f.by.value=x.by||"";f.earea.value=x.area||"";f.furn.checked=!!x.furn;exEd=id;$("exsave").textContent="Save";$("excancel").hidden=false;f.scrollIntoView({behavior:"smooth",block:"center"})};
+$("excancel").onclick=()=>{exEd=null;$("f").reset();$("exsave").textContent="Add";$("excancel").hidden=true};
+function delUI(){
+  const sel=$("dvf").appl,sv=sel.value;
+  sel.innerHTML='<option value="">Link to appliance (optional)</option>'+S.appl.map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join("");sel.value=sv;
+  const L=[...S.deliv].sort((a,b)=>(a.date||"9")<(b.date||"9")?-1:1);
+  $("dvrows").innerHTML=L.map(x=>`<tr><td><b>${esc(x.item)}</b>${x.vendor?`<br><span class="meta">${esc(x.vendor)}</span>`:""}</td><td><input type="date" value="${esc(x.date||"")}" onchange="dvSet(${x.id},'date',this.value)"></td><td><select onchange="dvSet(${x.id},'status',this.value)">${["Scheduled","Delivered","Delayed","Cancelled"].map(o=>`<option${o===x.status?" selected":""}>${o}</option>`).join("")}</select></td><td style="white-space:normal;min-width:140px">${esc(x.note||"")}</td><td><button class="ghost" onclick="dvDel(${x.id})" aria-label="Delete">✕</button></td></tr>`).join("")||`<tr><td colspan="5" style="color:var(--mute)">No deliveries yet. Add one above.</td></tr>`;
+}
+$("dvf").onsubmit=e=>{e.preventDefault();const f=e.target;S.deliv.push({id:uid(),item:f.item.value.trim(),vendor:f.vendor.value.trim(),date:f.date.value,status:"Scheduled",note:f.note.value.trim(),applId:+f.appl.value||null});f.reset();save();render()};
+window.dvSet=(id,k,v)=>{const x=S.deliv.find(y=>y.id===id);if(!x)return;x[k]=v;if(k==="status"&&v==="Delivered"&&x.applId){const a=S.appl.find(y=>y.id===x.applId);if(a){a.status="Delivered";applToBudget(a)}}save();render()};
+window.dvDel=id=>{S.deliv=S.deliv.filter(y=>y.id!==id);save();render()};
+const iso=d=>d.toLocaleDateString("en-CA");
+const addD=(k,n)=>{const d=new Date(k+"T00:00");d.setDate(d.getDate()+n);return iso(d)};
+const WK0=new Date(2026,9,20);
+const cal={y:new Date().getFullYear(),m:new Date().getMonth(),sel:null,edit:false};
+function calUI(){
+  const m={},add=(d,o)=>{if(d)(m[d]=m[d]||[]).push(o)};
+  S.deliv.forEach(x=>add(x.date,{k:"deliv",t:"Delivery: "+x.item+(x.status==="Delivered"?" ✓":x.status==="Delayed"?" (delayed)":"")}));
+  S.waiting.forEach(x=>{if(!x.d)add(x.due2||x.due,{k:"wait",t:(x.due2?"Revised due: ":"Due: ")+x.who+" – "+x.t})});
+  Object.entries(S.phases.dates||{}).forEach(([n,d])=>{if(d&&S.phases.items.includes(n))add(d,{k:"ph",t:"Phase starts: "+n})});
+  S.vouchers.forEach(v=>{if(!v.used)add(v.exp,{k:"wait",t:"Voucher expires: "+v.name})});
+  S.vendors.forEach(v=>{const r=remD(v);if(r&&!v.told)add(r,{k:"wait",t:"Tell "+v.name+": "+(v.note||"come down")})});
+  const ln={},ends=[];S.events.filter(x=>(x.end||x.date)>x.date).sort((a,b)=>a.date<b.date?-1:1).forEach(x=>{let L=ends.findIndex(e=>e<x.date);if(L<0){L=ends.length;ends.push("")}ends[L]=x.end;ln[x.id]=L});
+  S.events.forEach(x=>{const e=x.end||x.date,sp=e>x.date;let k=x.date,n=0;while(k&&k<=e&&n<60){add(k,{k:"ev",t:x.title,id:x.id,col:x.color,sp,ln:ln[x.id],cl:k>x.date,cr:k<e});k=addD(k,1);n++}});
+  $("ctitle").textContent=new Date(cal.y,cal.m,1).toLocaleDateString("en-SG",{month:"long",year:"numeric"});
+  const off=(new Date(cal.y,cal.m,1).getDay()+6)%7,days=new Date(cal.y,cal.m+1,0).getDate(),cells=Math.ceil((off+days)/7)*7,today=iso(new Date());
+  let h='<div class="dh">Wk</div>'+["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(d=>`<div class="dh">${d}</div>`).join("");
+  for(let i=0;i<cells;i++){const d=new Date(cal.y,cal.m,1-off+i),k=iso(d),it=m[k]||[];
+    if(i%7===0){const w=Math.floor((new Date(cal.y,cal.m,1-off+i+2)-WK0)/6048e5)+1;h+=`<div class="dh" style="align-self:center">${w>0?"W"+w:""}</div>`}
+    h+=`<div class="d${d.getMonth()!==cal.m?" o":""}${k===today?" t":""}${k===cal.sel?" s":""}" onclick="calSel('${k}')" ondragover="event.preventDefault()" ondrop="calDrop(event,'${k}')"><div class="dn">${d.getDate()}</div>${cellH(it,k,i)}</div>`}
+  $("cgrid").innerHTML=h;$("cedit").textContent=cal.edit?"Done":"Edit";
+  const it=cal.sel?m[cal.sel]||[]:[];
+  $("cday").innerHTML=cal.sel?`<h3 style="margin:14px 0 4px">${new Date(cal.sel+"T00:00").toLocaleDateString("en-SG",{weekday:"long",day:"numeric",month:"long"})}</h3><ul>${it.map(x=>`<li><span class="chip c-${x.k}" style="white-space:normal;flex:1${x.col?`;background:${x.col};color:#4a4458`:""}">${esc(x.t)}</span>${cal.edit&&x.k==="ev"?`${PAL.map(c=>`<i class="sw" style="background:${c||"var(--card)"}" onclick="evCol(${x.id},'${c}')" title="Colour"></i>`).join("")}<button class="ghost" onclick="evLen(${x.id},-1)" aria-label="One day shorter">−1d</button><button class="ghost" onclick="evLen(${x.id},1)" aria-label="One day longer">+1d</button><button class="ghost" onclick="evRen(${x.id})" aria-label="Rename">✎</button><button class="ghost" onclick="evDel(${x.id})" aria-label="Delete">✕</button>`:""}</li>`).join("")||`<li><span class="meta">Nothing on this day.</span></li>`}</ul>${cal.edit?`<form onsubmit="return evAdd(event)" style="grid-template-columns:1fr auto;margin-top:8px"><input name="t" placeholder="Add an event on this day" required><button>Add</button></form>`:""}`:`<p class="note">Click a day to see details${cal.edit?" and add events":""}. Deliveries and due dates from other tabs appear here automatically.</p>`;
+}
+window.calSel=k=>{cal.sel=k;calUI()};
+window.evDrag=(e,id,k)=>{e.dataTransfer.setData("text/plain","ev|"+id+"|"+k);e.dataTransfer.effectAllowed="move"};
+window.sbDrag=(e,id,sid)=>{e.dataTransfer.setData("text/plain","sub|"+id+"|"+sid);e.dataTransfer.effectAllowed="copy"};
+window.prDrag=(e,i,id)=>{e.dataTransfer.setData("text/plain","pre|"+i+"|"+id);e.dataTransfer.effectAllowed="copy"};
+window.tdDrag=(e,id)=>{e.dataTransfer.setData("text/plain","todo|"+id);e.dataTransfer.effectAllowed="copy"};
+const dd=(a,b)=>Math.round((new Date(a+"T00:00")-new Date(b+"T00:00"))/864e5);
+window.calDrop=(e,k)=>{e.preventDefault();const [kind,id,k0]=(e.dataTransfer.getData("text/plain")||"").split("|");
+  if(kind==="ev"){const x=S.events.find(y=>String(y.id)===id);if(!x)return;const len=dd(x.end||x.date,x.date);x.date=addD(x.date,dd(k,k0));x.end=addD(x.date,len);save();render()}
+  else{let title="";if(kind==="todo"){const t=S.todos.find(y=>String(y.id)===id);title=t?t.t:""}else if(kind==="sub"){const t=S.todos.find(y=>String(y.id)===id),y=t&&(t.subs||[]).find(z=>String(z.id)===k0);title=y?t.t+" › "+y.t:""}else if(kind==="pre"){const P=S.phases,nm=P.items[+id],y=((P.pre||{})[nm]||[]).find(z=>String(z.id)===k0);title=y?nm+" › "+y.t:""}if(title){S.events.push({id:uid(),title,date:k,end:k,note:""});cal.sel=k;save();render()}}};
+window.evLen=(id,n)=>{const x=S.events.find(y=>y.id===id);if(!x)return;let e=addD(x.end||x.date,n);if(e<x.date)e=x.date;x.end=e;save();render()};
+window.evAdd=e=>{e.preventDefault();const v=e.target.t.value.trim();if(v&&cal.sel){S.events.push({id:uid(),title:v,date:cal.sel,note:""});save();render()}return false};
+window.evDel=id=>{S.events=S.events.filter(x=>x.id!==id);save();render()};
+window.evRen=id=>{const x=S.events.find(y=>y.id===id);if(!x)return;const v=(prompt("Rename event:",x.title)||"").trim();if(v){x.title=v;save();render()}};
+$("cprev").onclick=()=>{cal.m--;if(cal.m<0){cal.m=11;cal.y--}calUI()};
+$("cnext").onclick=()=>{cal.m++;if(cal.m>11){cal.m=0;cal.y++}calUI()};
+$("ctoday").onclick=()=>{const n=new Date();cal.y=n.getFullYear();cal.m=n.getMonth();cal.sel=iso(n);calUI()};
+$("cedit").onclick=()=>{cal.edit=!cal.edit;calUI()};
+let UPD=0;const SK={deliv:x=>(x.item+"|"+x.date).toLowerCase(),events:x=>(x.title+"|"+x.date).toLowerCase(),todos:x=>(x.t||"").toLowerCase(),waiting:x=>(x.who+"|"+x.t).toLowerCase()};
+const str=v=>v==null?"":String(v).trim(),num=v=>+String(v==null?"":v).replace(/[^0-9.\-]/g,"")||0;
+const XS={
+ Expenses:{get:()=>S.exp.map(x=>({No:x.no,Item:x.item,Category:x.cat,Vendor:x.vendor,Quote:x.quote,Paid:x.paid,"Paid by":x.by||"",Area:x.area||""})),
+  put:r=>{if(!str(r.Item))return;const o={item:str(r.Item),cat:str(r.Category)||"Others",vendor:str(r.Vendor),quote:num(r.Quote),paid:num(r.Paid),by:str(r["Paid by"]),area:str(r.Area)};const x=S.exp.find(e=>e.item.toLowerCase()===o.item.toLowerCase()&&(e.vendor||"").toLowerCase()===o.vendor.toLowerCase());if(x){Object.assign(x,o);UPD++;budgetToAppl(x)}else{const n=Object.assign({id:uid()},o);S.exp.push(n);budgetToAppl(n)}}},
+ Appliances:{get:()=>S.appl.map(x=>({Item:x.name,Brand:x.brand,Model:x.model,Area:x.area,"W cm":x.w,"D cm":x.d,"H cm":x.h,"Power W":x.power,"Price S$":x.price,Vendor:x.vendor,Status:x.status,Delivery:x.dd,"Warranty yr":x.warranty,Link:x.link,Notes:x.note})),
+  put:r=>{if(!str(r.Item))return;const o={name:str(r.Item),brand:str(r.Brand),model:str(r.Model),area:str(r.Area),w:str(r["W cm"]),d:str(r["D cm"]),h:str(r["H cm"]),power:str(r["Power W"]),price:str(r["Price S$"]),vendor:str(r.Vendor),status:["Considering","Ordered","Delivered","Installed"].includes(str(r.Status))?str(r.Status):"",dd:str(r.Delivery),warranty:str(r["Warranty yr"]),link:str(r.Link),note:str(r.Notes)};const x=S.appl.find(a=>a.name.toLowerCase()===o.name.toLowerCase());if(x){Object.keys(o).forEach(k=>{if(o[k]!=="")x[k]=o[k]});UPD++;applToBudget(x)}else{const n=Object.assign({id:uid()},o,{status:o.status||"Considering"});S.appl.push(n);applToBudget(n)}}},
+ Deliveries:{get:()=>S.deliv.map(x=>({Item:x.item,Vendor:x.vendor,Date:x.date,Status:x.status,Notes:x.note})),
+  put:r=>{if(str(r.Item))S.deliv.push({id:uid(),item:str(r.Item),vendor:str(r.Vendor),date:str(r.Date),status:str(r.Status)||"Scheduled",note:str(r.Notes),applId:null})}},
+ Events:{get:()=>S.events.map(x=>({Title:x.title,Date:x.date,Note:x.note||""})),put:r=>{if(str(r.Title)&&str(r.Date))S.events.push({id:uid(),title:str(r.Title),date:str(r.Date),note:str(r.Note)})}},
+ "To-dos":{get:()=>S.todos.map(x=>({Task:x.t,Done:x.d?"yes":""})),put:r=>{if(str(r.Task))S.todos.push({id:uid(),t:str(r.Task),d:/^y/i.test(str(r.Done))})}},
+ Waiting:{get:()=>S.waiting.map(x=>({Who:x.who,What:x.t,"Chasing":x.chase||"","Expected by":x.due||"",Received:x.d?"yes":""})),put:r=>{if(str(r.Who)&&str(r.What))S.waiting.push({id:uid(),who:str(r.Who),t:str(r.What),chase:str(r.Chasing),due:str(r["Expected by"]),since:Date.now(),d:/^y/i.test(str(r.Received))})}},
+ Quotes:{get:()=>S.quotes.flatMap(j=>j.qs.map(x=>({Job:j.name,Area:j.area||"General",Category:j.cat,Vendor:x.vendor,Works:x.works||"",Quote:x.amt,Included:x.inc,Notes:x.note||"","Valid until":x.until,Picked:j.pick===x.id?"yes":""})))},
+ Inspo:{get:()=>S.inspo.map(x=>({Title:x.title,Link:x.url,Area:x.area,Note:x.note}))},
+ "Area tasks":{get:()=>S.areas.flatMap(a=>a.tasks.map(t=>({Area:a.name,Task:t.t,Done:t.d?"yes":""})))}
+};
+$("xsec").innerHTML=Object.keys(XS).map(n=>`<option>${esc(n)}</option>`).join("");
+const xok=()=>{if(window.XLSX)return true;$("xmsg").textContent="The Excel tools didn’t load. Connect to the internet and reload the page.";return false};
+const xsheet=n=>XLSX.utils.json_to_sheet(XS[n].get());
+$("xall").onclick=()=>{if(!xok())return;const wb=XLSX.utils.book_new();Object.keys(XS).forEach(n=>XLSX.utils.book_append_sheet(wb,xsheet(n),n));XLSX.writeFile(wb,"hdb-reno-"+iso(new Date())+".xlsx");$("xmsg").textContent="Exported."};
+$("xone").onclick=()=>{if(!xok())return;const n=$("xsec").value,wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,xsheet(n),n);XLSX.writeFile(wb,"hdb-reno-"+n.toLowerCase().replace(/\W+/g,"-")+".xlsx");$("xmsg").textContent="Exported "+n+"."};
+const nk=k=>String(k).toLowerCase().replace(/[^a-z0-9]/g,"");
+const norm=r=>new Proxy(r,{get:(o,k)=>{const t=nk(k),f=Object.keys(o).find(x=>nk(x)===t);return f===undefined?undefined:o[f]}});
+const cnt=()=>S.exp.length+S.appl.length+S.deliv.length+S.events.length+S.todos.length+S.waiting.length;
+const TPL={Expenses:["Item","Category","Vendor","Quote","Paid","Paid by","Area"],Appliances:["Item","Brand","Model","Area","W cm","D cm","H cm","Power W","Price S$","Vendor","Status","Delivery","Warranty yr","Link","Notes"],Deliveries:["Item","Vendor","Date","Status","Notes"],Events:["Title","Date","Note"],"To-dos":["Task","Done"],Waiting:["Who","What","Chasing","Expected by","Received"]};
+$("xtpl").onclick=()=>{if(!xok())return;const wb=XLSX.utils.book_new();Object.entries(TPL).forEach(([n,h])=>XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([h]),n));XLSX.writeFile(wb,"hdb-reno-import-template.xlsx")};
+$("xfile").onchange=async e=>{
+  const f=e.target.files[0];e.target.value="";if(!f||!xok())return;
+  try{
+    const wb=XLSX.read(await f.arrayBuffer(),{cellDates:true});
+    const secs=Object.keys(XS).filter(k=>XS[k].put);
+    const plan=wb.SheetNames.map(sn=>({sn,sec:secs.find(k=>nk(k)===nk(sn))})).filter(x=>x.sec);
+    let note="";
+    if(!plan.length){const sec=$("xsec").value;if(!XS[sec].put){$("xmsg").textContent="No sheet name matched a section, and “"+sec+"” can’t be imported. Name the sheets like the template, or pick a section in the dropdown above.";return}plan.push({sn:wb.SheetNames[0],sec});note=" Sheet names didn’t match, so “"+wb.SheetNames[0]+"” went into "+sec+"."}
+    const before=cnt(),pre={};UPD=0;Object.keys(SK).forEach(k=>pre[k]={n:S[k].length,s:new Set(S[k].map(SK[k]))});let rows=0;
+    plan.forEach(({sn,sec})=>XLSX.utils.sheet_to_json(wb.Sheets[sn],{raw:false,dateNF:"yyyy-mm-dd"}).forEach(r=>{rows++;XS[sec].put(norm(r))}));
+    Object.keys(SK).forEach(k=>{S[k]=[...S[k].slice(0,pre[k].n),...S[k].slice(pre[k].n).filter(x=>!pre[k].s.has(SK[k](x)))]});const added=cnt()-before;linkAll();save();render();
+    $("xmsg").textContent=added+" added, "+UPD+" updated, from "+rows+" rows in "+f.name+"."+(added+UPD<rows?" Rows already present were skipped, or had no value in the required column (such as Item).":"")+note;
+  }catch(err){$("xmsg").textContent="Couldn’t read that file."}
+};
+
+/* Phases on Home, to-buy, vouchers, receipts, vendors */
+const fd2=v=>new Date(v+"T00:00").toLocaleDateString("en-SG",{day:"numeric",month:"short",year:"numeric"});
+const remD=v=>v.start&&v.notice!==""?addD(v.start,-(+v.notice||0)):"";
+window.wRev=(id,v)=>{const x=S.waiting.find(y=>y.id===id);if(x&&v){x.due2=v;save();render()}};
+window.swA=(a,t)=>{const x=aFind(a),y=x&&x.tasks.find(z=>z.id===t);if(y){y.side=(y.side||"vendor")==="vendor"?"us":"vendor";save();render()}};
+function hphaseUI(){
+  const P=S.phases,n=P.items.length,c=Math.min(Math.max(P.cur,0),n);P.pre=P.pre||{};
+  const ups=P.items.map((t,i)=>({t,i})).filter(x=>x.i>c).slice(0,2);
+  $("hphase").innerHTML=(c>=n?`<div class="ph-name">All phases complete</div>`:`<div class="ph-top"><span class="pill">Phase ${c+1} of ${n}</span><button onclick="phGo(1)">${c===n-1?"Finish renovation":"Start next phase →"}</button></div><div class="ph-name">${ico(P.items[c])}${esc(P.items[c])}</div>`)+ups.map(x=>`<h3 style="margin:12px 0 4px;font-size:13px;color:var(--mute)">Before “${esc(x.t)}” starts (phase ${x.i+1})</h3><ul>${(P.pre[x.t]||[]).map(y=>`<li draggable="true" ondragstart="prDrag(event,${x.i},${y.id})" class="${y.d?"done":""}"><input type="checkbox" ${y.d?"checked":""} onchange="prTog(${x.i},${y.id})"><span>${esc(y.t)}</span><button class="ghost" onclick="prDel(${x.i},${y.id})" aria-label="Delete">✕</button></li>`).join("")||`<li><span class="meta">Nothing listed yet.</span></li>`}${decFor(x.t)}</ul><form onsubmit="return prAdd(event,${x.i})" style="grid-template-columns:1fr auto;margin:4px 0"><input name="t" placeholder="Task needed before this phase" required><button>Add</button></form>`).join("");
+}
+const prL=i=>{const P=S.phases;P.pre=P.pre||{};const k=P.items[i];return P.pre[k]=P.pre[k]||[]};
+window.prAdd=(e,i)=>{e.preventDefault();const v=e.target.t.value.trim();if(v){prL(i).push({id:uid(),t:v,d:false});save();render()}return false};
+window.prTog=(i,id)=>{const y=prL(i).find(z=>z.id===id);if(y)y.d=!y.d;save();render()};
+window.prDel=(i,id)=>{const P=S.phases,k=P.items[i];P.pre[k]=prL(i).filter(z=>z.id!==id);save();render()};
+function tbUI(){
+  $("tbgrid").innerHTML=S.tobuy.map(it=>{const ps=it.opts.map(o=>+o.price).filter(v=>v>0),lo=ps.length?Math.min(...ps):0;
+    return `<div class="card acard"><div class="ah"><b>${esc(it.name)}</b><button class="ghost" onclick="tbDel(${it.id})" aria-label="Delete item">✕</button></div><ul>${it.opts.map(o=>`<li style="${ps.length>1&&+o.price===lo?"background:var(--chip)":""}"><span><b>${esc(o.t)}</b> ${+o.price?fmt(o.price):""}${o.link?` <a href="${esc(o.link)}" target="_blank" rel="noopener">link</a>`:""}${o.note?`<br><span class="meta">${esc(o.note)}</span>`:""}</span><button class="ghost" onclick="tbBuy(${it.id},${o.id})">Buy</button><button class="ghost" onclick="tbDelO(${it.id},${o.id})" aria-label="Delete option">✕</button></li>`).join("")}</ul><form onsubmit="return tbAdd(event,${it.id})" style="margin:8px 0 0"><input name="t" placeholder="Option (e.g. Taobao shop A)" required><input name="price" type="number" min="0" step="0.01" placeholder="Price S$"><input name="link" placeholder="Link"><input name="note" placeholder="Note"><button>Add option</button></form></div>`}).join("")||`<p class="note">Nothing to buy yet. Add an item above.</p>`;
+}
+$("tbf").onsubmit=e=>{e.preventDefault();const v=e.target.n.value.trim();if(v){S.tobuy.push({id:uid(),name:v,opts:[]});e.target.reset();save();render()}};
+window.tbAdd=(e,id)=>{e.preventDefault();const f=e.target,it=S.tobuy.find(x=>x.id===id);let u=f.link.value.trim();if(u&&!/^https?:\/\//i.test(u))u="https://"+u;if(it){it.opts.push({id:uid(),t:f.t.value.trim(),price:f.price.value,link:u,note:f.note.value.trim()});save();render()}return false};
+window.tbDel=id=>{if(confirm("Delete this item and its options?")){S.tobuy=S.tobuy.filter(x=>x.id!==id);save();render()}};
+window.tbDelO=(id,o)=>{const it=S.tobuy.find(x=>x.id===id);if(it){it.opts=it.opts.filter(x=>x.id!==o);save();render()}};
+window.tbBuy=(id,oid)=>{const it=S.tobuy.find(x=>x.id===id),o=it&&it.opts.find(x=>x.id===oid);if(!o||!confirm("Add “"+it.name+"” ("+o.t+") to your budget and remove it from To buy?"))return;const ne={id:uid(),item:it.name,cat:S.cats.find(c=>/furnitur/i.test(c))||"Others",vendor:o.t,quote:+o.price||0,paid:0,by:"",area:"",furn:true};S.exp.push(ne);budgetToAppl(ne);S.tobuy=S.tobuy.filter(x=>x.id!==id);save();render()};
+function voUI(){
+  const t=iso(new Date());
+  $("vorows").innerHTML=[...S.vouchers].sort((a,b)=>(a.exp||"9")<(b.exp||"9")?-1:1).map(v=>{const ex=!v.used&&v.exp&&v.exp<t;return `<tr class="${v.used?"done":""}"><td><b>${esc(v.name)}</b></td><td>${esc(v.vendor||"")||"–"}</td><td class="n">${v.val?fmt(v.val):"–"}</td><td>${esc(v.code||"")||"–"}</td><td style="color:${ex?"var(--bad)":"inherit"}">${v.exp?(ex?"expired ":"")+fd2(v.exp):"–"}</td><td><input type="checkbox" ${v.used?"checked":""} onchange="voUse(${v.id})" aria-label="Used"></td><td><button class="ghost" onclick="voDel(${v.id})" aria-label="Delete">✕</button></td></tr>`}).join("")||`<tr><td colspan="7" style="color:var(--mute)">No vouchers yet.</td></tr>`;
+}
+$("vof").onsubmit=e=>{e.preventDefault();const f=e.target;S.vouchers.push({id:uid(),name:f.name.value.trim(),vendor:f.vendor.value.trim(),val:f.val.value,code:f.code.value.trim(),exp:f.exp.value,used:false});f.reset();save();render()};
+window.voUse=id=>{const v=S.vouchers.find(x=>x.id===id);if(v){v.used=!v.used;save();render()}};
+window.voDel=id=>{S.vouchers=S.vouchers.filter(x=>x.id!==id);save();render()};
+const imgData=f=>new Promise(r=>{const im=new Image,u=URL.createObjectURL(f);im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);r(c.toDataURL("image/jpeg",.7))};im.onerror=()=>r("");im.src=u});
+function rcUI(){
+  const sel=$("rcf").exp,sv=sel.value;sel.innerHTML='<option value="">Link to expense (optional)</option>'+S.exp.map(x=>`<option value="${x.id}">${x.no||""}. ${esc(x.item)}</option>`).join("");sel.value=sv;
+  $("rcgrid").innerHTML=S.receipts.map(r=>{const e=S.exp.find(x=>x.id===r.expId);return `<div class="card icard">${r.img?`<img src="${r.img}" alt="Receipt" onclick="lbOpen(${r.id})" style="cursor:zoom-in">`:""}<div class="ib"><b>${esc(r.desc)}</b>${r.amt?` <span>${fmt(r.amt)}</span>`:""}<p class="note">${esc(r.vendor||"")}${r.date?" · "+fd2(r.date):""}${e?" · expense "+(e.no||""):""}</p><button class="ghost" onclick="rcDel(${r.id})">Delete</button></div></div>`}).join("")||`<p class="note">No receipts yet. Add one above.</p>`;
+}
+$("rcf").onsubmit=async e=>{e.preventDefault();const f=e.target,file=f.file.files[0];S.receipts.push({id:uid(),desc:f.desc.value.trim(),vendor:f.vendor.value.trim(),amt:f.amt.value,date:f.date.value,expId:+f.exp.value||null,img:file?await imgData(file):""});f.reset();save();render()};
+$("rcf").ondragover=e=>e.preventDefault();
+$("rcf").ondrop=e=>{e.preventDefault();if(e.dataTransfer.files.length)$("rcf").file.files=e.dataTransfer.files};
+window.lbOpen=id=>{const r=S.receipts.find(x=>x.id===id);if(r){$("lb").querySelector("img").src=r.img;$("lb").hidden=false}};
+window.rcDel=id=>{S.receipts=S.receipts.filter(x=>x.id!==id);save();render()};
+function vnUI(){
+  const t=iso(new Date());
+  $("vnrows").innerHTML=S.vendors.map(v=>{const r=remD(v),late=r&&!v.told&&r<t;return `<tr class="${v.told?"done":""}"><td><b>${esc(v.name)}</b></td><td>${esc(v.trade||"")||"–"}</td><td>${esc(v.contact||"")||"–"}</td><td>${v.start?fd2(v.start):"–"}</td><td style="color:${late?"var(--bad)":"inherit"}">${r?(late?"overdue ":"")+fd2(r):"–"}</td><td style="white-space:normal">${esc(v.note||"")}</td><td><input type="checkbox" ${v.told?"checked":""} onchange="vnTold(${v.id})" aria-label="Told"></td><td><button class="ghost" onclick="vnDel(${v.id})" aria-label="Delete">✕</button></td></tr>`}).join("")||`<tr><td colspan="8" style="color:var(--mute)">No vendor reminders yet.</td></tr>`;
+}
+$("vnf").onsubmit=e=>{e.preventDefault();const f=e.target;S.vendors.push({id:uid(),name:f.name.value.trim(),trade:f.trade.value.trim(),contact:f.contact.value.trim(),start:f.start.value,notice:f.notice.value,note:f.note.value.trim(),told:false});f.reset();f.notice.value=14;save();render()};
+window.vnTold=id=>{const v=S.vendors.find(x=>x.id===id);if(v){v.told=!v.told;save();render()}};
+window.vnDel=id=>{S.vendors=S.vendors.filter(x=>x.id!==id);save();render()};
+
+/* Decisions page, quote job editing */
+function decUI(){
+  const rows=S.areas.flatMap(a=>a.tasks.filter(t=>t.side==="us"&&t.d).map(t=>{
+    const vts=a.tasks.filter(v=>(v.side||"vendor")==="vendor"),vt=vts.find(v=>v.id===t.vt);
+    return `<tr><td>${esc(a.name)}</td><td><b>${esc(t.t)}</b></td><td><input value="${esc(t.dec||"")}" placeholder="e.g. Sintered stone, grey" onchange="decSet(${a.id},${t.id},'dec',this.value)" style="width:200px;padding:4px 8px" aria-label="What we chose"></td><td>${t.work?`<span class="pill">${esc(t.work)}</span>`:"–"}</td><td><select onchange="decSet(${a.id},${t.id},'vt',+this.value||null)" style="max-width:170px"><option value="">Link a vendor task</option>${vts.map(v=>`<option value="${v.id}"${v.id===t.vt?" selected":""}>${esc(v.t)}</option>`).join("")}</select>${vt?` <a href="#" onclick="goT(${a.id},${vt.id});return false">Go to task</a>`:""}</td><td><button class="ghost" onclick="togA(${a.id},${t.id})" title="Move back to tasks">Reopen</button></td></tr>`}));
+  $("decrows").innerHTML=rows.join("")||`<tr><td colspan="6" style="color:var(--mute)">Nothing decided yet. Tick a “We decide” task and it appears here.</td></tr>`;
+}
+window.decSet=(a,t,k,v)=>{const x=aFind(a),y=x&&x.tasks.find(z=>z.id===t);if(y){y[k]=v;save();render()}};
+window.goT=(a,t)=>{go("rooms");sub("areas");setTimeout(()=>{const el=document.getElementById("at-"+t);if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1800)}},60)};
+$("hideA").onchange=render;
+const qed=new Set();
+window.qEdT=id=>{if(qed.has(id))qed.delete(id);else qed.add(id);render()};
+window.qJob=(id,k,v)=>{const j=qFind(id);if(!j)return;v=v.trim();if(k==="name"&&!v)return;j[k]=v;const pe=j.pick?S.exp.find(e=>e.id===j.expId):null;if(pe){if(k==="name")pe.item=v;if(k==="cat"){pe.cat=v;budgetToAppl(pe)}}save();render()};
+function qHead(job,amts,lo,hi){
+  const co=S.cats.map(c=>`<option${c===(job.cat||"Others")?" selected":""}>${esc(c)}</option>`).join(""),ao='<option value="">General</option>'+S.areas.map(a=>`<option${a.name===job.area?" selected":""}>${esc(a.name)}</option>`).join("");
+  const rng=amts.length>1?`<span class="meta">${fmt(lo)} to ${fmt(hi)}</span>`:"";
+  return `<div class="ah">`+(qed.has(job.id)?`<input class="qt" value="${esc(job.name)}" onchange="qJob(${job.id},'name',this.value)" style="flex:1;min-width:0" aria-label="Job name"><select onchange="qJob(${job.id},'cat',this.value)">${co}</select><select onchange="qJob(${job.id},'area',this.value)">${ao}</select><button class="ghost" onclick="qEdT(${job.id})">Done</button>`:`<b class="qt">${esc(job.name)}</b><span class="pill">${esc(job.cat||"Others")}</span><span class="pill">${esc(job.area||"General")}</span>${rng}<button class="ghost" onclick="qEdT(${job.id})" aria-label="Edit job">✎</button>`)+`<button class="ghost" onclick="qJobDel(${job.id})" aria-label="Delete job">✕</button></div>`;
+}
+
+/* Area decisions linked to works */
+const WK=v=>'<option value="">for work…</option>'+S.phases.items.map(n=>`<option${n===v?" selected":""}>${esc(n)}</option>`).join("");
+window.setWk=(a,t,v)=>{const x=aFind(a),y=x&&x.tasks.find(z=>z.id===t);if(y){y.work=v;save();render()}};
+window.atSide=(e,a,sd)=>{e.preventDefault();if(!atD||atD.a!==a)return;const x=aFind(a),y=x&&x.tasks.find(z=>z.id===atD.t);if(y){y.side=sd;atD=null;save();render()}};
+const decFor=n=>S.areas.flatMap(a=>a.tasks.filter(t=>t.side==="us"&&!t.d&&t.work===n).map(t=>`<li><input type="checkbox" onchange="togA(${a.id},${t.id})"><span>Decide (${esc(a.name)}): ${esc(t.t)}</span></li>`)).join("");
+
+/* Calendar colours, timeline, subtasks */
+window.phDate=(i,v)=>{const P=S.phases;P.dates=P.dates||{};P.dates[P.items[i]]=v;save();render()};
+window.setCC=(c,v)=>{let x=S.ccol.find(y=>y.c===c);if(!x){x={c,col:v};S.ccol.push(x)}x.col=v;save();render()};
+const PAL=["","#fbd3bd","#f8c8d8","#e3d4f5","#c3dcf3","#c9ead6","#fbeab0"];
+window.evCol=(id,c)=>{const x=S.events.find(y=>y.id===id);if(x){x.color=c;save();render()}};
+function chipH(x,k,i){
+  const L=x.cl&&i%7!==0,R=x.cr&&i%7!==6;
+  const st=(x.col?`background:${x.col};color:#4a4458;`:"")+(L?"margin-left:-9px;border-top-left-radius:0;border-bottom-left-radius:0;":"")+(R?"margin-right:-9px;border-top-right-radius:0;border-bottom-right-radius:0;":"");
+  return `<span class="chip c-${x.k}"${x.k==="ev"?` draggable="true" ondragstart="evDrag(event,${x.id},'${k}')"`:""} style="${st}">${L?"&nbsp;":esc(x.t)}</span>`;
+}
+function cellH(it,k,i){
+  const mu=it.filter(x=>x.sp),si=it.filter(x=>!x.sp),nl=mu.length?Math.max(...mu.map(x=>x.ln))+1:0;
+  let h="";for(let L=0;L<nl;L++){const x=mu.find(y=>y.ln===L);h+=x?chipH(x,k,i):`<span class="chip" style="visibility:hidden">&nbsp;</span>`}
+  return h+si.slice(0,3).map(x=>chipH(x,k,i)).join("")+(si.length>3?`<span class="meta">+${si.length-3} more</span>`:"");
+}
+function tlUI(){
+  const P=S.phases,c=Math.min(Math.max(P.cur,0),P.items.length);
+  $("tl").innerHTML=`<div class="tl">${P.items.map((t,i)=>`<div class="st ${i<c?"dn2":i===c?"cur":""}"><span class="dot"></span>${i+1}. ${esc(t)}<br><input type="date" value="${esc((P.dates||{})[t]||"")}" onchange="phDate(${i},this.value)" aria-label="Start date for ${esc(t)}" style="font-size:11px;padding:2px 4px;margin-top:4px;width:118px"></div>`).join("")}</div>`;
+  $("pc0").value=S.pal[0];$("pc1").value=S.pal[1];
+}
+["pc0","pc1"].forEach((id,i)=>{$(id).onchange=e=>{S.pal[i]=e.target.value;save();render()}});
+function subs(t){return (t.subs||[]).map(y=>`<li draggable="true" ondragstart="sbDrag(event,${t.id},${y.id})" style="padding-left:26px" class="${y.d?"done":""}"><input type="checkbox" ${y.d?"checked":""} onchange="sbTog(${t.id},${y.id})"><span>${esc(y.t)}</span><button class="ghost" onclick="sbDel(${t.id},${y.id})" aria-label="Delete subtask">✕</button></li>`).join("")+`<li style="padding:0 0 4px 26px;border:0"><form onsubmit="return sbAdd(event,${t.id})" style="margin:0;display:block"><input name="t" placeholder="+ subtask, press Enter" style="padding:3px 8px;font-size:13px;width:100%"></form></li>`}
+const tdF=id=>S.todos.find(x=>x.id===id);
+window.sbAdd=(e,id)=>{e.preventDefault();const v=e.target.t.value.trim(),t=tdF(id);if(t&&v){(t.subs=t.subs||[]).push({id:uid(),t:v,d:false});save();render()}return false};
+window.sbTog=(id,sid)=>{const t=tdF(id),y=t&&(t.subs||[]).find(z=>z.id===sid);if(y){y.d=!y.d;save();render()}};
+window.sbDel=(id,sid)=>{const t=tdF(id);if(t){t.subs=(t.subs||[]).filter(z=>z.id!==sid);save();render()}};
+
+/* Pages */
+const GROUPS={rooms:["areas","decisions","inspo"],expenses:["budget","quotes","tobuy","vouchers","receipts"],things:["appliances","deliveries","vendors"]};
+const gOf=x=>Object.keys(GROUPS).find(g=>GROUPS[g].includes(x));
+function sub(x){const g=gOf(x);if(!g)return;GROUPS[g].forEach(y=>{$("p-"+y).hidden=y!==x});document.querySelectorAll('.subnav[data-g="'+g+'"] button').forEach(b=>b.classList.toggle("on",b.dataset.s===x))}
+document.querySelectorAll(".subnav button").forEach(b=>b.onclick=()=>sub(b.dataset.s));
+Object.values(GROUPS).forEach(l=>sub(l[0]));
+const PAGES=["calendar","rooms","expenses","things","backup"];
+function go(p){
+  if(gOf(p)){sub(p);p=gOf(p)}
+  if(!PAGES.includes(p))p="calendar";
+  PAGES.forEach(x=>{$("p-"+x).hidden=x!==p});
+  const home=p==="calendar";document.querySelector(".board").hidden=!home;document.querySelector(".layout").classList.toggle("nosb",!home);
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.p===p));
+  try{history.replaceState(null,"","#"+p)}catch(e){location.hash=p}
+}
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>go(b.dataset.p));
+addEventListener("hashchange",()=>go(location.hash.slice(1)));
+
+/* Inspo */
+function inspoUI(){
+  const fa=$("ifilter"),sel=$("iform").area,fv=fa.value,sv=sel.value;
+  const opts=S.areas.map(a=>`<option>${esc(a.name)}</option>`).join("");
+  fa.innerHTML='<option value="">All areas</option>'+opts;fa.value=fv;
+  sel.innerHTML='<option value="">No area</option>'+opts;sel.value=sv;
+  const list=S.inspo.filter(x=>!fa.value||x.area===fa.value);
+  $("igrid").innerHTML=list.map(x=>`<div class="card icard">${x.url?`<img src="${esc(x.url)}" alt="" loading="lazy" onerror="this.remove()">`:""}<div class="ib"><b>${esc(x.title)}</b>${x.area?`<span class="pill">${esc(x.area)}</span>`:""}${x.note?`<p class="note">${esc(x.note)}</p>`:""}<div class="row">${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">Open link</a>`:""}<button class="ghost" onclick="delI(${x.id})">Delete</button></div></div></div>`).join("")||`<p class="note">Nothing saved yet. Paste an image or page link above.</p>`;
+}
+$("iform").onsubmit=e=>{e.preventDefault();const f=e.target;let u=f.url.value.trim();if(u&&!/^https?:\/\//i.test(u))u="https://"+u;S.inspo.push({id:Date.now(),title:f.title.value.trim(),url:u,area:f.area.value,note:f.note.value.trim()});f.reset();save();render()};
+window.delI=id=>{S.inspo=S.inspo.filter(x=>x.id!==id);save();render()};
+$("ifilter").onchange=render;
+
+/* Backup & import */
+const box=$("bk"),say=t=>$("msg").textContent=t;
+const snap=()=>JSON.stringify({v:1,budget:S.budget,exp:S.exp,tasks:S.tasks,areas:S.areas,inspo:S.inspo,phases:S.phases,todos:S.todos,waiting:S.waiting,appl:S.appl,quotes:S.quotes,cats:S.cats,deliv:S.deliv,events:S.events},null,1);
+$("ex").onclick=()=>{box.value=snap();box.select();say("Backup ready. Copy it or download it, and keep it somewhere safe.")};
+$("cp").onclick=async()=>{if(!box.value)box.value=snap();box.select();try{await navigator.clipboard.writeText(box.value);say("Copied to clipboard.")}catch(e){say("Text selected. Press Ctrl+C to copy it.")}};
+$("dl").onclick=()=>{try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([snap()],{type:"application/json"}));a.download="hdb-reno-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();say("Download started.")}catch(e){say("Download isn’t available here. Use Copy instead.")}};
+function load(txt){try{const d=JSON.parse(txt);if(!Array.isArray(d.exp)||!Array.isArray(d.tasks))throw 0;if(!confirm("Replace your current data with this backup?"))return;S.budget=+d.budget||0;S.exp=d.exp;S.tasks=d.tasks;S.areas=Array.isArray(d.areas)?d.areas:S.areas;S.inspo=Array.isArray(d.inspo)?d.inspo:S.inspo;S.phases=d.phases&&Array.isArray(d.phases.items)?d.phases:S.phases;S.todos=Array.isArray(d.todos)?d.todos:S.todos;S.waiting=Array.isArray(d.waiting)?d.waiting:S.waiting;S.appl=Array.isArray(d.appl)?d.appl:S.appl;S.quotes=Array.isArray(d.quotes)?d.quotes:S.quotes;EXTRA.forEach(k=>{if(Array.isArray(d[k]))S[k]=d[k]});$("budget").value=S.budget;save();render();say("Backup restored.")}catch(e){say("That doesn’t look like a valid backup.")}}
+$("im").onclick=()=>load(box.value);
+$("fi").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{box.value=r.result;load(r.result)};r.readAsText(f);e.target.value=""};
+
+/* Shared file sync (Chrome / Edge) */
+const FT=[{description:"Renovation data",accept:{"application/json":[".json"]}}];
+let fh=null,lastMod=0,busy=false,dirty=false,timer;
+const set=(t,m,rec)=>{if(rec)document.querySelector("details.card").open=true;$("sync").textContent=t;if(m!==undefined)$("cmsg").textContent=m;$("b-rec").hidden=!rec;$("b-rel").hidden=!fh};
+const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open("hdb-reno",1);r.onupgradeneeded=()=>r.result.createObjectStore("h");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+const hput=async h=>{try{(await idb()).transaction("h","readwrite").objectStore("h").put(h,"file")}catch(e){}};
+const hget=async()=>{try{const d=await idb();return await new Promise(r=>{const q=d.transaction("h").objectStore("h").get("file");q.onsuccess=()=>r(q.result||null);q.onerror=()=>r(null)})}catch(e){return null}};
+const perm=async(h,ask)=>{try{const o={mode:"readwrite"};if(await h.queryPermission(o)==="granted")return true;return !!ask&&(await h.requestPermission(o))==="granted"}catch(e){return false}};
+async function writeFile(){
+  busy=true;
+  try{const w=await fh.createWritable();await w.write(snap());await w.close();lastMod=(await fh.getFile()).lastModified;dirty=false;set("Connected · "+fh.name,"Changes save to the file automatically and refresh every few seconds.")}
+  catch(e){set("Save failed","Couldn’t write to the file. Click Reconnect and allow access.",true)}
+  finally{busy=false}
+}
+push=()=>{if(!fh)return;dirty=true;clearTimeout(timer);timer=setTimeout(writeFile,400)};
+async function pull(force){
+  if(!fh||busy||dirty)return;
+  try{
+    const f=await fh.getFile();
+    if(!force&&f.lastModified===lastMod)return;
+    const t=await f.text();lastMod=f.lastModified;
+    if(!t.trim()){await writeFile();return}
+    const d=JSON.parse(t);
+    if(!Array.isArray(d.exp)||!Array.isArray(d.tasks))throw 0;
+    const ar=Array.isArray(d.areas)?d.areas:S.areas,ip=Array.isArray(d.inspo)?d.inspo:S.inspo,ph=d.phases&&Array.isArray(d.phases.items)?d.phases:S.phases,td=Array.isArray(d.todos)?d.todos:S.todos,wt=Array.isArray(d.waiting)?d.waiting:S.waiting,ap=Array.isArray(d.appl)?d.appl:S.appl,qt=Array.isArray(d.quotes)?d.quotes:S.quotes,cur=JSON.stringify({budget:S.budget,exp:S.exp,tasks:S.tasks,areas:S.areas,inspo:S.inspo,phases:S.phases,todos:S.todos,waiting:S.waiting,appl:S.appl,quotes:S.quotes,x:EXTRA.map(k=>S[k])}),nxt=JSON.stringify({budget:+d.budget||0,exp:d.exp,tasks:d.tasks,areas:ar,inspo:ip,phases:ph,todos:td,waiting:wt,appl:ap,quotes:qt,x:EXTRA.map(k=>Array.isArray(d[k])?d[k]:S[k])});
+    if(cur!==nxt){S.budget=+d.budget||0;S.exp=d.exp;S.tasks=d.tasks;S.areas=ar;S.inspo=ip;S.phases=ph;S.todos=td;S.waiting=wt;S.appl=ap;S.quotes=qt;EXTRA.forEach(k=>{if(Array.isArray(d[k]))S[k]=d[k]});store();if(document.activeElement!==$("budget"))$("budget").value=S.budget;render()}
+    set("Connected · "+fh.name,"Changes save to the file automatically and refresh every few seconds.");
+  }catch(e){set("Can’t read file","Check the file is still in the shared folder, then click Reconnect or open it again.",true)}
+}
+$("b-new").onclick=async()=>{try{fh=await showSaveFilePicker({suggestedName:"reno-data.json",types:FT});await hput(fh);await writeFile()}catch(e){if(e.name!=="AbortError")set("Not connected","Couldn’t create the file: "+e.message)}};
+$("b-open").onclick=async()=>{try{const [h]=await showOpenFilePicker({types:FT});fh=h;await hput(h);await pull(true)}catch(e){if(e.name!=="AbortError")set("Not connected","Couldn’t open the file: "+e.message)}};
+$("b-rec").onclick=async()=>{const h=fh||await hget();if(h&&await perm(h,true)){fh=h;await pull(true)}};
+$("b-rel").onclick=()=>pull(true);
+render();
+go(location.hash.slice(1));
+/* Google Drive sync (token flow, works in any browser on the hosted address) */
+let dvTok=null,dvExp=0,dvFailT=0;
+const dvCid=()=>localStorage.getItem("dv-cid")||"";
+const dvWait=()=>new Promise(r=>{const t=setInterval(()=>{if(window.google&&google.accounts){clearInterval(t);r()}},100);setTimeout(()=>{clearInterval(t);r()},4000)});
+function dvToken(interactive){return new Promise((res,rej)=>{
+  if(dvTok&&Date.now()<dvExp-60000)return res(dvTok);
+  if(!interactive&&Date.now()-dvFailT<60000)return rej(new Error("sign-in needed"));
+  if(!window.google||!google.accounts)return rej(new Error("Google sign-in did not load (check your internet)"));
+  const fail=m=>{dvFailT=Date.now();rej(new Error(m))};
+  google.accounts.oauth2.initTokenClient({client_id:dvCid(),scope:"https://www.googleapis.com/auth/drive",
+    callback:r=>{if(r.access_token){dvTok=r.access_token;dvExp=Date.now()+(+r.expires_in||3600)*1000;dvFailT=0;res(dvTok)}else fail(r.error||"no token")},
+    error_callback:e=>fail(e.type||"popup blocked")}).requestAccessToken({prompt:""});
+})}
+async function dvApi(url,opt){const t=await dvToken(false);const r=await fetch(url,Object.assign({},opt,{headers:Object.assign({Authorization:"Bearer "+t},(opt&&opt.headers)||{})}));if(!r.ok)throw new Error("Drive error "+r.status);return r}
+function dvAdapter(id,name){const U="https://www.googleapis.com/drive/v3/files/"+id;return{name:"Drive: "+name,
+  getFile:async()=>{const m=await(await dvApi(U+"?fields=modifiedTime&supportsAllDrives=true")).json();return{lastModified:Date.parse(m.modifiedTime),text:async()=>(await dvApi(U+"?alt=media&supportsAllDrives=true")).text()}},
+  createWritable:async()=>{let b="";return{write:async t=>{b=t},close:async()=>{await dvApi("https://www.googleapis.com/upload/drive/v3/files/"+id+"?uploadType=media&supportsAllDrives=true",{method:"PATCH",headers:{"Content-Type":"application/json"},body:b})}}},
+  queryPermission:async()=>dvTok&&Date.now()<dvExp-60000?"granted":"prompt",
+  requestPermission:async()=>{try{await dvToken(true);return"granted"}catch(e){return"denied"}}}}
+$("dvcid").value=dvCid();
+async function dvStart(create){
+  try{
+    if(location.protocol.indexOf("http")!==0){set("Not connected","Google Drive sync only works on the hosted app address, not a file on your computer.");return}
+    const cid=$("dvcid").value.trim();localStorage.setItem("dv-cid",cid);
+    if(!cid){set("Not connected","Paste your Google client ID first.");return}
+    await dvWait();await dvToken(true);
+    let id;const name="reno-data.json";
+    if(create){const b="p10200bound",body="--"+b+"\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n"+JSON.stringify({name,mimeType:"application/json"})+"\r\n--"+b+"\r\nContent-Type: application/json\r\n\r\n"+snap()+"\r\n--"+b+"--";
+      const j=await(await dvApi("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id",{method:"POST",headers:{"Content-Type":"multipart/related; boundary="+b},body})).json();id=j.id}
+    else{const q=encodeURIComponent("name='reno-data.json' and trashed=false");
+      const j=await(await dvApi("https://www.googleapis.com/drive/v3/files?q="+q+"&orderBy=modifiedTime%20desc&fields=files(id,name)&pageSize=10&supportsAllDrives=true&includeItemsFromAllDrives=true")).json();
+      if(!j.files||!j.files.length){set("Not connected","No reno-data.json found in your Drive. Ask your partner to share it with you as Editor, then try again.");return}id=j.files[0].id}
+    localStorage.setItem("dv-id",id);localStorage.setItem("dv-name",name);fh=dvAdapter(id,name);await pull(true);
+  }catch(e){set("Not connected","Google sign-in or Drive failed: "+e.message)}
+}
+$("dv-new").onclick=()=>dvStart(true);$("dv-find").onclick=()=>dvStart(false);
+(async()=>{
+  if(!window.showSaveFilePicker){["b-new","b-open"].forEach(i=>$(i).hidden=true);set("Not connected","This browser can’t save to a file on your computer. Use Google Drive sync below.")}
+  else{const h=await hget();if(h){fh=h;if(await perm(h,false))await pull(true);else set("Needs permission","Click Reconnect to keep using the shared file.",true)}}
+  const id=localStorage.getItem("dv-id");
+  if(!fh&&id&&dvCid()){fh=dvAdapter(id,localStorage.getItem("dv-name")||"reno-data.json");await dvWait();try{await dvToken(false);await pull(true)}catch(e){set("Needs sign-in","Tap Reconnect to sign in to Google again.",true)}}
+  setInterval(()=>pull(),4000);
+  addEventListener("focus",()=>pull());
+})();
+</script>
+<script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator.serviceWorker.register("sw.js").catch(function(){})</script>
+</body>
+</html>
